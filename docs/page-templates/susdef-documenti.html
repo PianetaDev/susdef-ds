@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susdef · Documenti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #013E39; --accent: #D8EC28; --text: #1a1a1a; --muted: #6e7176;
+  --border: #e3e4e7; --hover: #f4f4f5; --surface: #fafafa;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+body { font-family: var(--font); color: var(--text); background: #fff; }
+
+header { position: sticky; top: 0; z-index: 100; background: var(--brand); height: 64px; display: flex; align-items: center; padding: 0 48px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .04em; text-transform: uppercase; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s; }
+nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.header-cta { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 8px 18px; border-radius: 6px; text-decoration: none; }
+
+/* ─── PAGE HEADER ─── */
+.page-header { background: var(--brand); padding: 48px 0 0; }
+.page-header-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.page-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 12px; }
+.page-title { font-family: var(--serif); font-size: 38px; font-weight: 300; color: #fff; margin-bottom: 8px; }
+.page-count { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 32px; }
+
+/* ─── SEARCH BAR ─── */
+.search-bar-wrap { display: flex; gap: 12px; align-items: center; padding-bottom: 32px; }
+.search-input-wrap { flex: 1; position: relative; max-width: 560px; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+.search-icon svg { width: 16px; height: 16px; color: rgba(255,255,255,.4); }
+.search-input {
+  width: 100%; padding: 11px 14px 11px 42px; font-family: var(--font); font-size: 14px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px; color: #fff; outline: none; transition: all .15s;
+}
+.search-input::placeholder { color: rgba(255,255,255,.4); }
+.search-input:focus { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); }
+.view-toggle { display: flex; background: rgba(255,255,255,.1); border-radius: 8px; padding: 3px; gap: 2px; }
+.view-btn { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .15s; }
+.view-btn svg { width: 16px; height: 16px; color: rgba(255,255,255,.5); }
+.view-btn.active { background: rgba(255,255,255,.2); }
+.view-btn.active svg { color: #fff; }
+
+/* ─── FILTERS ─── */
+.filters-strip { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 48px; position: sticky; top: 64px; z-index: 40; }
+.filters-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 0; overflow-x: auto; }
+.filter-group { display: flex; align-items: center; gap: 6px; padding: 14px 0; border-right: 1px solid var(--border); padding-right: 20px; margin-right: 20px; flex-shrink: 0; }
+.filter-group:last-child { border-right: none; }
+.filter-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.filter-chip {
+  font-size: 12px; padding: 5px 12px; border-radius: 20px; cursor: pointer;
+  border: 1px solid var(--border); color: var(--muted); transition: all .15s; white-space: nowrap;
+}
+.filter-chip:hover { border-color: var(--brand); color: var(--brand); }
+.filter-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.filter-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.sort-select { font-size: 12px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-family: var(--font); cursor: pointer; background: #fff; }
+
+/* ─── LAYOUT ─── */
+.page-body { max-width: 1280px; margin: 0 auto; padding: 40px 48px; }
+
+/* ─── CARD VIEW ─── */
+.docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.doc-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; cursor: pointer; transition: all .2s;
+  display: flex; flex-direction: column;
+}
+.doc-card:hover { border-color: transparent; box-shadow: 0 4px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+
+.doc-card-top { padding: 20px; flex: 1; }
+.doc-type-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.doc-type-badge { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; }
+.type-rapporto { background: #e8f0e8; color: #2e5e28; }
+.type-policy { background: #e8f0f8; color: #1a4a7e; }
+.type-ricerca { background: #f4f0fc; color: #4a3e8e; }
+.type-working { background: #fff4e0; color: #7e4e10; }
+.type-dataset { background: #e8f8f8; color: #1e5e5e; }
+
+.doc-year { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.doc-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--text); line-height: 1.4; margin-bottom: 10px; }
+.doc-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+.doc-areas { display: flex; gap: 5px; flex-wrap: wrap; }
+.area-dot-sm { width: 8px; height: 8px; border-radius: 50%; }
+
+.doc-card-bottom {
+  padding: 14px 20px; background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.doc-meta-sm { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.doc-dl-btn {
+  font-size: 12px; font-weight: 600; color: var(--brand); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 6px; text-decoration: none; transition: all .15s;
+}
+.doc-dl-btn:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* ─── LIST VIEW ─── */
+.docs-list { display: none; flex-direction: column; gap: 0; }
+.docs-list.visible { display: flex; }
+.docs-grid.hidden { display: none; }
+
+.list-header { display: grid; grid-template-columns: 1fr 140px 100px 90px 100px; gap: 16px; padding: 8px 16px; border-bottom: 2px solid var(--border); margin-bottom: 4px; }
+.list-th { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.list-th.sort { display: flex; align-items: center; gap: 4px; }
+.list-th.sort::after { content: '↕'; font-size: 10px; }
+
+.doc-list-item {
+  display: grid; grid-template-columns: 1fr 140px 100px 90px 100px;
+  gap: 16px; align-items: center; padding: 14px 16px;
+  border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s;
+}
+.doc-list-item:hover { background: var(--hover); border-radius: 8px; }
+.doc-list-title { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.doc-list-title:hover { color: var(--brand); }
+.doc-list-meta { font-size: 12px; color: var(--muted); }
+.doc-list-badge { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+.doc-list-dots { display: flex; gap: 4px; }
+.doc-list-dl { font-size: 12px; font-weight: 600; color: var(--brand); text-decoration: none; }
+
+/* ─── PAGINATION ─── */
+.pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 48px; }
+.page-btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: all .15s; color: var(--muted); }
+.page-btn:hover { border-color: var(--brand); color: var(--brand); }
+.page-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.page-btn.arrow { font-size: 18px; }
+.page-ellipsis { color: var(--muted); padding: 0 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+    <div><div class="logo-text">Susdef</div><div class="logo-sub">Sviluppo Sostenibile</div></div>
+  </a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Hub</a>
+    <a href="#">Aree Tematiche</a>
+    <a href="#">Progetti</a>
+    <a href="#" class="active">Documenti</a>
+    <a href="#">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-label">Repository</div>
+    <h1 class="page-title">Documenti</h1>
+    <p class="page-count">326 documenti disponibili · 48 aggiornati di recente</p>
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <input class="search-input" type="text" placeholder="Cerca per titolo, autore, area tematica…">
+      </div>
+      <div class="view-toggle" id="view-toggle">
+        <div class="view-btn active" data-view="grid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="view-btn" data-view="list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters-strip">
+  <div class="filters-inner">
+    <div class="filter-group">
+      <span class="filter-label">Tipo</span>
+      <div class="filter-chip active">Tutti</div>
+      <div class="filter-chip">Rapporti</div>
+      <div class="filter-chip">Policy brief</div>
+      <div class="filter-chip">Ricerche</div>
+      <div class="filter-chip">Working paper</div>
+      <div class="filter-chip">Dataset</div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Area</span>
+      <div class="filter-chip"><span class="filter-dot" style="background:#4A8FD4"></span>Energia</div>
+      <div class="filter-chip"><span class="filter-dot" style="background:#52B5A0"></span>Economia</div>
+      <div class="filter-chip"><span class="filter-dot" style="background:#E8924A"></span>Mobilità</div>
+      <div class="filter-chip"><span class="filter-dot" style="background:#7BC67A"></span>Green City</div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Anno</span>
+      <div class="filter-chip">2026</div>
+      <div class="filter-chip">2025</div>
+      <div class="filter-chip">2024</div>
+      <div class="filter-chip">2023</div>
+      <div class="filter-chip">Tutti</div>
+    </div>
+    <div class="filter-group">
+      <select class="sort-select">
+        <option>Più recenti</option>
+        <option>Più rilevanti</option>
+        <option>Più scaricati</option>
+        <option>A–Z</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- CARD VIEW -->
+  <div class="docs-grid" id="docs-grid">
+    <!-- Card 1 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-rapporto">Rapporto</span>
+          <span class="doc-year">2026</span>
+        </div>
+        <h3 class="doc-title">Italy for Climate 2025 — La decarbonizzazione italiana: progressi e gap</h3>
+        <p class="doc-desc">Analisi annuale dell'andamento delle emissioni italiane con focus su energia, industria, trasporti e uso del suolo.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#4A8FD4" title="Energia e Clima"></div>
+          <div class="area-dot-sm" style="background:#52B5A0" title="Economia Circolare"></div>
+          <div class="area-dot-sm" style="background:#E8924A" title="Mobilità"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 8.4 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-policy">Policy Brief</span>
+          <span class="doc-year">2026</span>
+        </div>
+        <h3 class="doc-title">Riforma delle autorizzazioni per le energie rinnovabili: proposte operative</h3>
+        <p class="doc-desc">Policy brief con raccomandazioni per snellire i processi autorizzativi degli impianti fotovoltaici ed eolici.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#4A8FD4"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 1.2 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-ricerca">Ricerca</span>
+          <span class="doc-year">2025</span>
+        </div>
+        <h3 class="doc-title">Simbiosi industriale in Italia: mappa degli ecosistemi e potenziale di sviluppo</h3>
+        <p class="doc-desc">Censimento degli hub di simbiosi industriale attivi in Italia e stima del potenziale di riduzione dei rifiuti industriali.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#52B5A0"></div>
+          <div class="area-dot-sm" style="background:#E85A8A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 3.6 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-rapporto">Rapporto</span>
+          <span class="doc-year">2025</span>
+        </div>
+        <h3 class="doc-title">Rapporto sulla Mobilità Sostenibile nelle città italiane 2025</h3>
+        <p class="doc-desc">Indice di mobilità sostenibile delle 20 città capoluogo. Analisi di infrastrutture, politiche e comportamenti.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#E8924A"></div>
+          <div class="area-dot-sm" style="background:#7BC67A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 5.1 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-working">Working Paper</span>
+          <span class="doc-year">2025</span>
+        </div>
+        <h3 class="doc-title">Idrogeno verde in Italia: analisi dei costi e scenari al 2030 e 2050</h3>
+        <p class="doc-desc">Modellazione economica dei percorsi di sviluppo dell'idrogeno verde italiano in relazione agli obiettivi PNIEC.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#4A8FD4"></div>
+          <div class="area-dot-sm" style="background:#E85A8A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 2.4 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-dataset">Dataset</span>
+          <span class="doc-year">2026</span>
+        </div>
+        <h3 class="doc-title">Emissioni italiane per settore 1990–2024 — Dataset open</h3>
+        <p class="doc-desc">Serie storica completa delle emissioni di gas serra in Italia per settore IPCC, con metadati e note metodologiche.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#4A8FD4"></div>
+          <div class="area-dot-sm" style="background:#52B5A0"></div>
+          <div class="area-dot-sm" style="background:#E8924A"></div>
+          <div class="area-dot-sm" style="background:#7BC67A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">XLSX · 340 KB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-policy">Policy Brief</span>
+          <span class="doc-year">2025</span>
+        </div>
+        <h3 class="doc-title">Edifici e direttiva EPBD: guida alle implicazioni per i Comuni</h3>
+        <p class="doc-desc">Analisi degli obblighi della nuova direttiva "Case Green" per le amministrazioni locali e roadmap di adeguamento.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#7BC67A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 890 KB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-ricerca">Ricerca</span>
+          <span class="doc-year">2025</span>
+        </div>
+        <h3 class="doc-title">Agroecologia e carbon farming: opportunità per l'agricoltura italiana</h3>
+        <p class="doc-desc">Studio sull'adozione di pratiche agroecologiche e carbon farming come strumento di sequestro del carbonio.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#C8D84A"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 4.2 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="doc-card">
+      <div class="doc-card-top">
+        <div class="doc-type-row">
+          <span class="doc-type-badge type-rapporto">Rapporto</span>
+          <span class="doc-year">2024</span>
+        </div>
+        <h3 class="doc-title">Green Economy: numeri e tendenze — XIX Rapporto (2024)</h3>
+        <p class="doc-desc">Analisi dello stato e delle prospettive dell'economia verde in Italia, presentato agli Stati Generali della Green Economy.</p>
+        <div class="doc-areas">
+          <div class="area-dot-sm" style="background:#9B8ED4"></div>
+          <div class="area-dot-sm" style="background:#52B5A0"></div>
+          <div class="area-dot-sm" style="background:#4A8FD4"></div>
+        </div>
+      </div>
+      <div class="doc-card-bottom">
+        <span class="doc-meta-sm">PDF · 11.8 MB</span>
+        <a href="#" class="doc-dl-btn">Scarica</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div class="docs-list" id="docs-list">
+    <div class="list-header">
+      <span class="list-th sort">Titolo</span>
+      <span class="list-th sort">Tipo</span>
+      <span class="list-th sort">Anno</span>
+      <span class="list-th">Aree</span>
+      <span class="list-th">Download</span>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Italy for Climate 2025 — La decarbonizzazione italiana</div><div class="doc-list-meta">PDF · 8.4 MB</div></div>
+      <span class="doc-list-badge type-rapporto">Rapporto</span>
+      <span class="doc-list-meta">2026</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#4A8FD4"></div><div class="area-dot-sm" style="background:#52B5A0"></div><div class="area-dot-sm" style="background:#E8924A"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Riforma delle autorizzazioni per le energie rinnovabili</div><div class="doc-list-meta">PDF · 1.2 MB</div></div>
+      <span class="doc-list-badge type-policy">Policy Brief</span>
+      <span class="doc-list-meta">2026</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#4A8FD4"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Emissioni italiane per settore 1990–2024 — Dataset open</div><div class="doc-list-meta">XLSX · 340 KB</div></div>
+      <span class="doc-list-badge type-dataset">Dataset</span>
+      <span class="doc-list-meta">2026</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#4A8FD4"></div><div class="area-dot-sm" style="background:#52B5A0"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Simbiosi industriale in Italia: mappa degli ecosistemi</div><div class="doc-list-meta">PDF · 3.6 MB</div></div>
+      <span class="doc-list-badge type-ricerca">Ricerca</span>
+      <span class="doc-list-meta">2025</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#52B5A0"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Rapporto sulla Mobilità Sostenibile nelle città italiane 2025</div><div class="doc-list-meta">PDF · 5.1 MB</div></div>
+      <span class="doc-list-badge type-rapporto">Rapporto</span>
+      <span class="doc-list-meta">2025</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#E8924A"></div><div class="area-dot-sm" style="background:#7BC67A"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+    <div class="doc-list-item">
+      <div><div class="doc-list-title">Green Economy: numeri e tendenze — XIX Rapporto (2024)</div><div class="doc-list-meta">PDF · 11.8 MB</div></div>
+      <span class="doc-list-badge type-rapporto">Rapporto</span>
+      <span class="doc-list-meta">2024</span>
+      <div class="doc-list-dots"><div class="area-dot-sm" style="background:#9B8ED4"></div><div class="area-dot-sm" style="background:#52B5A0"></div></div>
+      <a href="#" class="doc-list-dl">Scarica</a>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  <div class="pagination">
+    <div class="page-btn arrow">‹</div>
+    <div class="page-btn active">1</div>
+    <div class="page-btn">2</div>
+    <div class="page-btn">3</div>
+    <div class="page-btn">4</div>
+    <div class="page-btn">5</div>
+    <span class="page-ellipsis">…</span>
+    <div class="page-btn">37</div>
+    <div class="page-btn arrow">›</div>
+  </div>
+</div>
+
+<script>
+// View toggle
+const viewBtns = document.querySelectorAll('.view-btn');
+const grid = document.getElementById('docs-grid');
+const list = document.getElementById('docs-list');
+viewBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    viewBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (btn.dataset.view === 'list') {
+      grid.classList.add('hidden');
+      list.classList.add('visible');
+    } else {
+      grid.classList.remove('hidden');
+      list.classList.remove('visible');
+    }
+  });
+});
+// Filter chips
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const group = chip.parentElement;
+    group.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+// Pagination
+document.querySelectorAll('.page-btn:not(.arrow)').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.page-btn:not(.arrow)').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

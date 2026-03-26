@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risultati di ricerca - Susdef Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #013E39;
+      --accent: #D8EC28;
+      --text: #1a1a1a;
+      --muted: #6e7176;
+      --border: #e3e4e7;
+      --hover: #f4f4f5;
+      --surface: #fafafa;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+      --serif: 'IBM Plex Serif', serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: white;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brand);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .cta-header {
+      background: var(--accent);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .cta-header:hover {
+      background: #c5d91f;
+    }
+
+    /* Search Hero */
+    .search-hero {
+      background: var(--brand);
+      color: white;
+      padding: 48px 40px;
+    }
+
+    .search-hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .search-hero h1 {
+      font-family: var(--serif);
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .search-query {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+
+    .search-query strong {
+      background: var(--accent);
+      color: var(--brand);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .result-count {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 12px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 40px;
+    }
+
+    /* Sidebar Filters */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .filter-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .filter-title {
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-option input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      accent-color: var(--brand);
+    }
+
+    .filter-option label {
+      flex: 1;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .filter-count {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .clear-filters {
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .clear-filters:hover {
+      text-decoration: underline;
+    }
+
+    /* Area Dots */
+    .area-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .area-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Results Section */
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .result-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.2s;
+    }
+
+    .result-item:hover {
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(1,62,57,0.08);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .result-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .badge-hub {
+      background: #4A8FD4;
+    }
+
+    .badge-doc {
+      background: #52B5A0;
+    }
+
+    .badge-progetto {
+      background: #E8924A;
+    }
+
+    .badge-evento {
+      background: #7BC67A;
+    }
+
+    .result-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .result-title a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .result-title a:hover {
+      text-decoration: underline;
+    }
+
+    .result-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-snippet {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .highlight {
+      background: var(--accent);
+      color: var(--brand);
+      padding: 2px 4px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .result-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .result-area-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .result-area-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .result-area-dot:hover {
+      transform: scale(1.2);
+    }
+
+    .doc-icon {
+      font-size: 18px;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pagination button,
+    .pagination a {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .pagination button:hover,
+    .pagination a:hover {
+      border-color: var(--brand);
+      background: var(--hover);
+    }
+
+    .pagination .active {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+    }
+
+    .pagination .disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .pagination .disabled:hover {
+      border-color: var(--border);
+      background: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 200px 1fr;
+        gap: 24px;
+        padding: 24px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .main-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+
+      .search-hero {
+        padding: 32px 20px;
+      }
+
+      .search-hero h1 {
+        font-size: 24px;
+      }
+
+      .result-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .result-title {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="#" class="logo">
+        <div class="logo-icon">🍃</div>
+        <span>Susdef</span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#hub">Hub</a>
+        <a href="#aree">Aree Tematiche</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#documenti">Documenti</a>
+        <a href="#fondazione">La Fondazione</a>
+      </nav>
+    </div>
+    <a href="#" class="cta-header">Come Aderire</a>
+  </header>
+
+  <!-- Search Hero -->
+  <section class="search-hero">
+    <div class="search-hero-content">
+      <h1>Risultati di ricerca</h1>
+      <div class="search-query">
+        Per: <strong>cambiamento climatico</strong>
+      </div>
+      <div class="result-count">47 risultati trovati</div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-container">
+
+    <!-- Sidebar Filters -->
+    <aside class="sidebar">
+
+      <!-- Tipo Filter -->
+      <div class="filter-group">
+        <div class="filter-title">Tipo</div>
+        <div class="filter-options">
+          <div class="filter-option">
+            <input type="checkbox" id="tipo-articoli" checked>
+            <label for="tipo-articoli">
+              <span>Articoli Hub</span>
+              <span class="filter-count">12</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="tipo-documenti" checked>
+            <label for="tipo-documenti">
+              <span>Documenti</span>
+              <span class="filter-count">18</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="tipo-progetti" checked>
+            <label for="tipo-progetti">
+              <span>Progetti</span>
+              <span class="filter-count">8</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="tipo-eventi" checked>
+            <label for="tipo-eventi">
+              <span>Eventi</span>
+              <span class="filter-count">9</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Tematica Filter -->
+      <div class="filter-group">
+        <div class="filter-title">Area Tematica</div>
+        <div class="filter-options">
+          <div class="filter-option">
+            <input type="checkbox" id="area-energia" checked>
+            <label for="area-energia">
+              <div class="area-option">
+                <div class="area-dot" style="background: #4A8FD4;"></div>
+                <span>Energia</span>
+              </div>
+              <span class="filter-count">12</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-circolare">
+            <label for="area-circolare">
+              <div class="area-option">
+                <div class="area-dot" style="background: #52B5A0;"></div>
+                <span>Economia Circolare</span>
+              </div>
+              <span class="filter-count">8</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-mobilita">
+            <label for="area-mobilita">
+              <div class="area-option">
+                <div class="area-dot" style="background: #E8924A;"></div>
+                <span>Mobilità</span>
+              </div>
+              <span class="filter-count">6</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-greencity">
+            <label for="area-greencity">
+              <div class="area-option">
+                <div class="area-dot" style="background: #7BC67A;"></div>
+                <span>Green City</span>
+              </div>
+              <span class="filter-count">9</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-agroecologia">
+            <label for="area-agroecologia">
+              <div class="area-option">
+                <div class="area-dot" style="background: #C8D84A;"></div>
+                <span>Agroecologia</span>
+              </div>
+              <span class="filter-count">4</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-statiGenerali">
+            <label for="area-statiGenerali">
+              <div class="area-option">
+                <div class="area-dot" style="background: #9B8ED4;"></div>
+                <span>Stati Generali</span>
+              </div>
+              <span class="filter-count">2</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-ecoinnovazione">
+            <label for="area-ecoinnovazione">
+              <div class="area-option">
+                <div class="area-dot" style="background: #E85A8A;"></div>
+                <span>Ecoinnovazione</span>
+              </div>
+              <span class="filter-count">5</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="area-corsi">
+            <label for="area-corsi">
+              <div class="area-option">
+                <div class="area-dot" style="background: #E85050;"></div>
+                <span>Corsi</span>
+              </div>
+              <span class="filter-count">1</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anno Filter -->
+      <div class="filter-group">
+        <div class="filter-title">Anno</div>
+        <div class="filter-options">
+          <div class="filter-option">
+            <input type="checkbox" id="anno-2026" checked>
+            <label for="anno-2026">
+              <span>2026</span>
+              <span class="filter-count">8</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="anno-2025" checked>
+            <label for="anno-2025">
+              <span>2025</span>
+              <span class="filter-count">18</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="anno-2024" checked>
+            <label for="anno-2024">
+              <span>2024</span>
+              <span class="filter-count">15</span>
+            </label>
+          </div>
+          <div class="filter-option">
+            <input type="checkbox" id="anno-2023" checked>
+            <label for="anno-2023">
+              <span>2023</span>
+              <span class="filter-count">6</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" class="clear-filters">Azzera filtri</a>
+
+    </aside>
+
+    <!-- Results -->
+    <div class="results">
+
+      <!-- Article 1 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-hub">📰 Articolo Hub</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Strategie di mitigazione per il <span class="highlight">cambiamento climatico</span> nel settore agricolo</a>
+          </div>
+          <div class="result-snippet">
+            L'agricoltura italiana rappresenta una fonte significativa di emissioni di gas serra. Questo articolo esamina le strategie di mitigazione più promettenti, inclusa l'agroforesteria, la gestione del suolo e l'uso di <span class="highlight">cambiamento climatico</span> adattato...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Mar 2025</div>
+            <div class="result-meta-item">✍️ Marco Giuliano</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #C8D84A;" title="Agroecologia"></div>
+              <div class="result-area-dot" style="background: #52B5A0;" title="Economia Circolare"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document 1 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-doc">📄 Documento</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Report: <span class="highlight">Cambiamento climatico</span> e transizione energetica in Italia 2025</a>
+          </div>
+          <div class="result-snippet">
+            Documento completo sulla situazione del <span class="highlight">cambiamento climatico</span> in Italia, con focus sulla transizione energetica, le rinnovabili e gli obiettivi climatici europei. Include analisi del settore energetico e roadmap verso la neutralità carbonica.
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Feb 2025</div>
+            <div class="result-meta-item">📊 PDF · 12.4 MB</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #4A8FD4;" title="Energia"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 2 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-hub">📰 Articolo Hub</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Come le città italiane affrontano il <span class="highlight">cambiamento climatico</span></a>
+          </div>
+          <div class="result-snippet">
+            Le amministrazioni locali stanno adottando strategie di adattamento al <span class="highlight">cambiamento climatico</span> sempre più sofisticate. Scopri come Milano, Bologna e Napoli stanno trasformando i loro spazi urbani con infrastrutture verdi e soluzioni nature-based...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Jan 2025</div>
+            <div class="result-meta-item">✍️ Elena Rizzo</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #7BC67A;" title="Green City"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document 2 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-doc">📄 Documento</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Decreto Clima: impatti dell'azione normativa sul <span class="highlight">cambiamento climatico</span></a>
+          </div>
+          <div class="result-snippet">
+            Analisi della legislazione italiana e europea volta a contrastare il <span class="highlight">cambiamento climatico</span>. Il documento esamina i principali decreti, le sanzioni e gli incentivi previsti per la transizione ecologica, con un focus sugli impatti economici...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Dec 2024</div>
+            <div class="result-meta-item">📊 PDF · 8.2 MB</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #4A8FD4;" title="Energia"></div>
+              <div class="result-area-dot" style="background: #E8924A;" title="Mobilità"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 1 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-progetto">🎯 Progetto</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Italy for Climate: misurare e accelerare la decarbonizzazione italiana di fronte al <span class="highlight">cambiamento climatico</span></a>
+          </div>
+          <div class="result-snippet">
+            Il principale programma Susdef per misurare e accelerare la decarbonizzazione italiana. Fornisce dati affidabili sullo stato della transizione ecologica e identifica leve di accelerazione nei diversi settori economici in risposta al <span class="highlight">cambiamento climatico</span>...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Attivo dal 2019</div>
+            <div class="result-meta-item">⭐ Flagship</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #4A8FD4;" title="Energia"></div>
+              <div class="result-area-dot" style="background: #52B5A0;" title="Economia Circolare"></div>
+              <div class="result-area-dot" style="background: #E8924A;" title="Mobilità"></div>
+              <div class="result-area-dot" style="background: #7BC67A;" title="Green City"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article 3 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-hub">📰 Articolo Hub</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Finanza sostenibile e <span class="highlight">cambiamento climatico</span>: come gli investimenti green combattono la crisi climatica</a>
+          </div>
+          <div class="result-snippet">
+            La finanza sostenibile è sempre più importante nella lotta al <span class="highlight">cambiamento climatico</span>. Scopri come i green bond, i criteri ESG e gli investimenti sostenibili stanno ridirienzionando i capitali verso progetti ad impatto ambientale positivo...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Nov 2024</div>
+            <div class="result-meta-item">✍️ Andrea Moretti</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #E85A8A;" title="Ecoinnovazione"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 1 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-evento">📅 Evento</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Webinar: <span class="highlight">Cambiamento climatico</span> e adattamento nelle piccole medie imprese</a>
+          </div>
+          <div class="result-snippet">
+            Un webinar dedicato alle PMI italiane su come adattarsi e mitigare gli impatti del <span class="highlight">cambiamento climatico</span>. Esperti nazionali condivideranno strategie pratiche, casi di successo e risorse per implementare azioni climatiche nelle vostre organizzazioni.
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 15 Apr 2025</div>
+            <div class="result-meta-item">🌐 Online</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #E85050;" title="Corsi"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document 3 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-doc">📄 Documento</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Linee guida per la comunicazione del <span class="highlight">cambiamento climatico</span> nelle organizzazioni</a>
+          </div>
+          <div class="result-snippet">
+            Documento che fornisce linee guida per comunicare efficacemente gli impatti e le azioni di contrasto al <span class="highlight">cambiamento climatico</span> all'interno delle organizzazioni. Include strategie di engagement, strumenti di visualizzazione dati e best practices...
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Oct 2024</div>
+            <div class="result-meta-item">📊 PDF · 6.8 MB</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #9B8ED4;" title="Stati Generali"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-evento">📅 Evento</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">Tavolo di lavoro: Transizione energetica e <span class="highlight">cambiamento climatico</span> nel settore manifatturiero</a>
+          </div>
+          <div class="result-snippet">
+            Riunione del tavolo di lavoro dedicato al settore manifatturiero per discutere strategie di decarbonizzazione e adattamento al <span class="highlight">cambiamento climatico</span>. Riunisce rappresentanti di aziende, istituzioni e esperti per co-creare soluzioni innovative.
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 28 Mar 2025</div>
+            <div class="result-meta-item">🏢 Milano</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #4A8FD4;" title="Energia"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="result-item">
+        <div class="result-header">
+          <div class="result-type-badge badge-progetto">🎯 Progetto</div>
+        </div>
+        <div class="result-body">
+          <div class="result-title">
+            <a href="#">EcoCity Milano: adattamento urbano al <span class="highlight">cambiamento climatico</span> attraverso soluzioni nature-based</a>
+          </div>
+          <div class="result-snippet">
+            Progetto di Susdef per sviluppare strategie di adattamento al <span class="highlight">cambiamento climatico</span> a livello urbano. Utilizza soluzioni nature-based come infrastrutture verdi, orti urbani e riqualificazione di spazi pubblici per aumentare la resilienza della città.
+          </div>
+          <div class="result-meta">
+            <div class="result-meta-item">📅 Attivo dal 2022</div>
+            <div class="result-meta-item">🏙️ Milano</div>
+            <div class="result-area-dots">
+              <div class="result-area-dot" style="background: #7BC67A;" title="Green City"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination">
+        <button class="disabled">← Precedente</button>
+        <button class="active">1</button>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#">5</a>
+        <span style="color: var(--muted);">...</span>
+        <button>Prossima →</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

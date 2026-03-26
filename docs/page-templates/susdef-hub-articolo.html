@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub Susdef · Il Piano Nazionale Integrato Energia e Clima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #013E39; --accent: #D8EC28; --text: #1a1a1a; --muted: #6e7176;
+  --border: #e3e4e7; --hover: #f4f4f5; --surface: #fafafa;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --c1: #4A8FD4;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: #fff; }
+
+/* ─── HEADER ─── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--brand); height: 64px;
+  display: flex; align-items: center; padding: 0 48px; gap: 40px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .04em; text-transform: uppercase; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s; }
+nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.header-cta { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 8px 18px; border-radius: 6px; text-decoration: none; }
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 48px; }
+.bc-list { display: flex; align-items: center; gap: 6px; list-style: none; }
+.bc-list li { font-size: 12px; color: var(--muted); }
+.bc-list li a { color: var(--brand); text-decoration: none; font-weight: 500; }
+.bc-list li a:hover { text-decoration: underline; }
+.bc-sep { color: var(--border); }
+
+/* ─── ARTICLE HERO ─── */
+.article-hero {
+  background: var(--brand); padding: 56px 0 0;
+}
+.article-hero-inner { max-width: 900px; margin: 0 auto; padding: 0 48px 48px; }
+.article-tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.tag-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 5px; color: #fff;
+}
+.tag-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.5); }
+.tag-hub { background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
+
+.article-title {
+  font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 400;
+  color: #fff; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 20px;
+}
+.article-lead {
+  font-size: 18px; color: rgba(255,255,255,.7); line-height: 1.65; margin-bottom: 32px; font-weight: 300;
+}
+.article-meta-bar {
+  display: flex; align-items: center; gap: 20px; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.12); flex-wrap: wrap;
+}
+.author-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--brand); flex-shrink: 0;
+}
+.author-info {}
+.author-name { font-size: 13px; font-weight: 600; color: #fff; }
+.author-role { font-size: 11px; color: rgba(255,255,255,.45); }
+.meta-sep { width: 1px; height: 28px; background: rgba(255,255,255,.15); }
+.meta-item { font-size: 12px; color: rgba(255,255,255,.5); }
+.meta-item strong { color: rgba(255,255,255,.8); font-weight: 500; }
+
+/* ─── ARTICLE LAYOUT ─── */
+.article-layout {
+  max-width: 1200px; margin: 0 auto; padding: 64px 48px;
+  display: grid; grid-template-columns: 1fr 300px; gap: 80px; align-items: start;
+}
+
+/* ─── ARTICLE CONTENT ─── */
+.article-body { max-width: 720px; }
+.article-cover {
+  width: 100%; aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #e0eef8, #b8d8f4);
+  border-radius: 12px; margin-bottom: 48px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.cover-placeholder { font-size: 64px; opacity: .15; }
+
+.article-body h2 {
+  font-family: var(--serif); font-size: 24px; font-weight: 600;
+  color: var(--text); margin: 40px 0 16px; line-height: 1.3;
+}
+.article-body h3 {
+  font-size: 18px; font-weight: 700; color: var(--text); margin: 32px 0 12px;
+}
+.article-body p {
+  font-size: 17px; line-height: 1.75; color: #2d2d2d; margin-bottom: 20px;
+}
+.article-body ul, .article-body ol {
+  padding-left: 24px; margin-bottom: 20px;
+}
+.article-body li {
+  font-size: 17px; line-height: 1.75; color: #2d2d2d; margin-bottom: 6px;
+}
+.article-body blockquote {
+  border-left: 4px solid var(--accent); padding: 16px 24px;
+  margin: 32px 0; background: var(--surface); border-radius: 0 8px 8px 0;
+}
+.article-body blockquote p {
+  font-family: var(--serif); font-size: 19px; font-weight: 400; font-style: italic;
+  color: var(--brand); margin: 0; line-height: 1.5;
+}
+.article-body blockquote footer {
+  font-size: 13px; color: var(--muted); margin-top: 10px; font-style: normal;
+  background: none; height: auto; position: static; padding: 0; border: none;
+}
+.callout {
+  background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 10px;
+  padding: 20px 24px; margin: 28px 0;
+}
+.callout-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2e7d32; margin-bottom: 8px; }
+.callout p { font-size: 15px; color: #1b5e20; margin: 0; line-height: 1.6; }
+
+.related-docs {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px; margin: 40px 0;
+}
+.related-docs-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 16px; }
+.doc-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s;
+}
+.doc-item:last-child { border-bottom: none; }
+.doc-icon {
+  width: 36px; height: 36px; background: var(--brand); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.doc-icon svg { width: 16px; height: 16px; color: var(--accent); }
+.doc-name { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; }
+.doc-meta { font-size: 11px; color: var(--muted); }
+
+/* Tags footer */
+.article-footer { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
+.art-tags-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.art-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.art-tag {
+  font-size: 13px; color: var(--brand); border: 1px solid var(--border);
+  padding: 5px 14px; border-radius: 20px; cursor: pointer; transition: all .15s;
+}
+.art-tag:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* Share bar */
+.share-bar { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.share-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.share-btn {
+  width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: all .15s; background: #fff;
+}
+.share-btn:hover { background: var(--brand); border-color: var(--brand); }
+.share-btn:hover svg { color: #fff; }
+.share-btn svg { width: 16px; height: 16px; color: var(--muted); }
+
+/* ─── SIDEBAR ─── */
+.article-sidebar { position: sticky; top: 80px; }
+.sidebar-block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-bottom: 20px;
+}
+.sb-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+/* TOC */
+.toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.toc-item a {
+  font-size: 13px; color: var(--muted); text-decoration: none; padding: 5px 8px;
+  border-radius: 5px; display: block; line-height: 1.4; border-left: 2px solid transparent;
+  transition: all .15s;
+}
+.toc-item a:hover { color: var(--brand); background: var(--hover); border-color: var(--brand); }
+.toc-item.active a { color: var(--brand); font-weight: 600; border-color: var(--accent); background: rgba(216,236,40,.1); }
+
+/* Area tags sidebar */
+.sb-areas { display: flex; flex-direction: column; gap: 8px; }
+.sb-area {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px; cursor: pointer; transition: background .15s;
+}
+.sb-area:hover { background: var(--hover); }
+.sb-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sb-area-name { font-size: 13px; color: var(--text); font-weight: 500; }
+
+/* Related articles */
+.related-art { display: flex; flex-direction: column; gap: 12px; }
+.rel-item { display: flex; gap: 12px; cursor: pointer; }
+.rel-img { width: 60px; height: 48px; border-radius: 6px; background: var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.rel-img svg { width: 20px; height: 20px; color: var(--muted); }
+.rel-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; transition: color .15s; }
+.rel-item:hover .rel-title { color: var(--brand); }
+.rel-meta { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ─── MORE ARTICLES ─── */
+.more-section { background: var(--surface); border-top: 1px solid var(--border); padding: 80px 0; }
+.more-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.more-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.more-title { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--text); }
+.more-link { font-size: 14px; font-weight: 600; color: var(--brand); text-decoration: none; }
+.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.more-card { cursor: pointer; }
+.more-card-img { width: 100%; aspect-ratio: 16/9; border-radius: 10px; background: var(--border); margin-bottom: 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.more-card-tag { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; color: #fff; display: inline-block; margin-bottom: 8px; }
+.more-card-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--text); line-height: 1.4; transition: color .15s; }
+.more-card:hover .more-card-title { color: var(--brand); }
+.more-card-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+    <div><div class="logo-text">Susdef</div><div class="logo-sub">Sviluppo Sostenibile</div></div>
+  </a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" class="active">Hub</a>
+    <a href="#">Aree Tematiche</a>
+    <a href="#">Progetti</a>
+    <a href="#">Documenti</a>
+    <a href="#">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<nav class="breadcrumb" aria-label="breadcrumb">
+  <ol class="bc-list">
+    <li><a href="#">Home</a></li>
+    <span class="bc-sep">›</span>
+    <li><a href="#">Hub</a></li>
+    <span class="bc-sep">›</span>
+    <li><a href="#">Articoli</a></li>
+    <span class="bc-sep">›</span>
+    <li>Il Piano Nazionale Integrato Energia e Clima</li>
+  </ol>
+</nav>
+
+<!-- ARTICLE HERO -->
+<div class="article-hero">
+  <div class="article-hero-inner">
+    <div class="article-tags">
+      <span class="tag-chip" style="background:#4A8FD4">
+        <span class="dot"></span>Energia e Clima
+      </span>
+      <span class="tag-chip" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.65)">Politiche</span>
+      <span class="tag-chip" style="background:rgba(255,255,255,.12);color:rgba(255,255,255,.65)">PNIEC</span>
+      <span class="tag-chip tag-hub">Hub · Articolo</span>
+    </div>
+    <h1 class="article-title">Il Piano Nazionale Integrato Energia e Clima: dove siamo e dove dobbiamo andare</h1>
+    <p class="article-lead">Un'analisi dell'aggiornamento del PNIEC e delle misure necessarie per raggiungere gli obiettivi climatici al 2030. Luci e ombre di una strategia che deve diventare concreta.</p>
+    <div class="article-meta-bar">
+      <div class="author-avatar">GR</div>
+      <div class="author-info">
+        <div class="author-name">Giulia Rossi</div>
+        <div class="author-role">Responsabile ricerca energia</div>
+      </div>
+      <div class="meta-sep"></div>
+      <div class="meta-item">14 Marzo 2026</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><strong>8 min</strong> lettura</div>
+      <div class="meta-sep"></div>
+      <div class="meta-item"><strong>1.240</strong> visualizzazioni</div>
+    </div>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<div class="article-layout">
+  <article class="article-body">
+    <div class="article-cover">
+      <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#4A8FD4" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+
+    <p>Il Piano Nazionale Integrato per l'Energia e il Clima (PNIEC) è lo strumento strategico con cui l'Italia definisce gli obiettivi e le misure di politica energetica e climatica per il periodo 2021-2030. L'aggiornamento del 2024 ha introdotto target più ambiziosi in linea con il pacchetto europeo "Fit for 55", ma l'analisi critica rivela un gap ancora significativo tra le ambizioni e le misure concrete.</p>
+
+    <h2 id="obiettivi">Gli obiettivi al 2030</h2>
+    <p>Il piano aggiornato fissa per il 2030 una quota di rinnovabili pari al 65% dei consumi finali lordi di energia elettrica, una riduzione delle emissioni di gas serra del 55% rispetto ai livelli del 1990, e una quota di energia da fonti rinnovabili del 40% sui consumi finali lordi. Questi target, più ambiziosi rispetto alla versione del 2019, riflettono gli impegni assunti dall'Italia nel quadro del Green Deal europeo.</p>
+
+    <blockquote>
+      <p>"La transizione energetica non è solo una questione tecnica, ma una straordinaria opportunità di reindustrializzazione sostenibile per l'Italia."</p>
+      <footer>— Edoardo Zanchini, Vicepresidente Susdef</footer>
+    </blockquote>
+
+    <h2 id="gap">Il gap tra obiettivi e misure</h2>
+    <p>Nonostante i target ambiziosi, il PNIEC presenta alcune criticità strutturali che rischiano di comprometterne l'efficacia. La principale riguarda la governance: mancano strumenti di monitoraggio robusti e meccanismi di aggiustamento automatico delle politiche in caso di scostamento dagli obiettivi.</p>
+
+    <p>Sul fronte delle energie rinnovabili, il ritmo di installazione necessario per raggiungere il target è circa 8 GW/anno, mentre negli ultimi anni la media è stata di circa 3-4 GW/anno. Il bottleneck principale resta quello autorizzativo: i tempi medi di ottenimento delle autorizzazioni per gli impianti eolici superano i 7 anni, un dato incompatibile con le ambizioni del piano.</p>
+
+    <div class="callout">
+      <div class="callout-label">📊 Dato chiave</div>
+      <p>Il PNIEC prevede l'installazione di 84 GW di nuovi impianti rinnovabili entro il 2030. Alla fine del 2025, ne erano stati installati circa 23 GW dal 2019. Il ritmo deve accelerare del 180% per centrare l'obiettivo.</p>
+    </div>
+
+    <h2 id="efficienza">Efficienza energetica: il fronte caldo</h2>
+    <p>Uno degli ambiti più problematici è quello dell'efficienza energetica negli edifici. Il parco edilizio italiano è tra i più energivori d'Europa: circa il 60% degli edifici residenziali è in classe energetica F o G. La direttiva europea "Case Green" impone una ristrutturazione profonda entro il 2050, con tappe intermedie al 2030 e 2033.</p>
+
+    <ul>
+      <li>Obiettivo: riduzione del 16% dei consumi finali di energia entro il 2030</li>
+      <li>Target edifici residenziali: classe E minima entro il 2033</li>
+      <li>Investimenti previsti: oltre 30 miliardi di euro di risorse pubbliche e private</li>
+      <li>Strumento principale: riqualificazione del superbonus con criteri selettivi</li>
+    </ul>
+
+    <h2 id="industria">La transizione dell'industria</h2>
+    <p>Il settore industriale rappresenta circa il 22% delle emissioni nazionali. Il PNIEC prevede una significativa penetrazione dell'idrogeno verde nei processi ad alta intensità energetica (acciaio, cemento, chimica), con una produzione nazionale che dovrebbe raggiungere 5 GW di elettrolizzatori entro il 2030. Un target ambizioso che dipende fortemente dalla riduzione dei costi di produzione dell'idrogeno e dallo sviluppo delle infrastrutture di trasporto.</p>
+
+    <div class="related-docs">
+      <div class="related-docs-title">Documenti correlati</div>
+      <div class="doc-item">
+        <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div>
+          <div class="doc-name">PNIEC 2024 — Testo integrale aggiornato</div>
+          <div class="doc-meta">PDF · 4.2 MB · Ministero dell'Ambiente · 2024</div>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div>
+          <div class="doc-name">Italy for Climate 2025 — Rapporto sulle rinnovabili</div>
+          <div class="doc-meta">PDF · 2.8 MB · Susdef · 2025</div>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div>
+          <div class="doc-name">Analisi comparativa PNIEC — 5 paesi europei</div>
+          <div class="doc-meta">PDF · 1.6 MB · EEA · 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="raccomandazioni">Le raccomandazioni Susdef</h2>
+    <p>Sulla base dell'analisi condotta, Susdef identifica cinque priorità d'intervento per colmare il gap tra obiettivi e attuazione:</p>
+    <ol>
+      <li><strong>Riforma delle procedure autorizzative</strong> — Introduzione di un silenzio-assenso procedimentale dopo 90 giorni per impianti rinnovabili sotto i 10 MW.</li>
+      <li><strong>Piano di ristrutturazione degli edifici</strong> — Costruzione di un piano nazionale decennale con finanziamenti certi e progressività degli interventi.</li>
+      <li><strong>Governance del PNIEC</strong> — Istituzione di un'autorità indipendente di monitoraggio con poteri di raccomandazione vincolante.</li>
+      <li><strong>Sostegno alla filiera industriale</strong> — Incentivi mirati per la produzione domestica di componenti per rinnovabili e stoccaggio.</li>
+      <li><strong>Formazione e lavoro verde</strong> — Programma nazionale per la riqualificazione di 200.000 lavoratori entro il 2028.</li>
+    </ol>
+
+    <div class="article-footer">
+      <div class="art-tags-label">Tag</div>
+      <div class="art-tags">
+        <span class="art-tag">PNIEC</span>
+        <span class="art-tag">Energia rinnovabile</span>
+        <span class="art-tag">Politiche climatiche</span>
+        <span class="art-tag">Efficienza energetica</span>
+        <span class="art-tag">Idrogeno verde</span>
+        <span class="art-tag">Fit for 55</span>
+      </div>
+      <div class="share-bar">
+        <span class="share-label">Condividi</span>
+        <button class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></button>
+        <button class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></button>
+        <button class="share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+      </div>
+    </div>
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="article-sidebar">
+    <!-- TOC -->
+    <div class="sidebar-block">
+      <div class="sb-title">In questo articolo</div>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#obiettivi">Gli obiettivi al 2030</a></li>
+        <li class="toc-item active"><a href="#gap">Il gap tra obiettivi e misure</a></li>
+        <li class="toc-item"><a href="#efficienza">Efficienza energetica</a></li>
+        <li class="toc-item"><a href="#industria">La transizione industriale</a></li>
+        <li class="toc-item"><a href="#raccomandazioni">Le raccomandazioni Susdef</a></li>
+      </ul>
+    </div>
+
+    <!-- Aree -->
+    <div class="sidebar-block">
+      <div class="sb-title">Aree tematiche</div>
+      <div class="sb-areas">
+        <div class="sb-area">
+          <div class="sb-dot" style="background:#4A8FD4"></div>
+          <div class="sb-area-name">Energia e Clima</div>
+        </div>
+        <div class="sb-area">
+          <div class="sb-dot" style="background:#E8924A"></div>
+          <div class="sb-area-name">Mobilità Sostenibile</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related articles -->
+    <div class="sidebar-block">
+      <div class="sb-title">Articoli correlati</div>
+      <div class="related-art">
+        <div class="rel-item">
+          <div class="rel-img" style="background:linear-gradient(135deg,#e0f4ec,#b8e8d4)"><svg viewBox="0 0 24 24" fill="none" stroke="#52B5A0" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8"/></svg></div>
+          <div>
+            <div class="rel-title">Economia circolare nel settore manifatturiero: casi di eccellenza italiana</div>
+            <div class="rel-meta">10 Mar 2026 · 7 min</div>
+          </div>
+        </div>
+        <div class="rel-item">
+          <div class="rel-img" style="background:linear-gradient(135deg,#f4f0fc,#e4d8f8)"><svg viewBox="0 0 24 24" fill="none" stroke="#9B8ED4" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div>
+            <div class="rel-title">Stati Generali della Green Economy 2026: verso un'agenda per la transizione giusta</div>
+            <div class="rel-meta">6 Mar 2026 · 4 min</div>
+          </div>
+        </div>
+        <div class="rel-item">
+          <div class="rel-img" style="background:linear-gradient(135deg,#fef4e0,#fce0b0)"><svg viewBox="0 0 24 24" fill="none" stroke="#E8924A" stroke-width="1.5"><path d="M3 17l2.5-7h13l2.5 7"/><path d="M12 11V3"/></svg></div>
+          <div>
+            <div class="rel-title">Idrogeno verde: tra promesse industriali e sfide infrastrutturali</div>
+            <div class="rel-meta">28 Feb 2026 · 6 min</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- MORE ARTICLES -->
+<div class="more-section">
+  <div class="more-inner">
+    <div class="more-header">
+      <div class="more-title">Altro dall'Hub</div>
+      <a href="#" class="more-link">Vai all'Hub →</a>
+    </div>
+    <div class="more-grid">
+      <div class="more-card">
+        <div class="more-card-img" style="background:linear-gradient(135deg,#e0f4ec,#b8e8d4)">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#52B5A0" stroke-width="1" opacity=".4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8"/></svg>
+        </div>
+        <span class="more-card-tag" style="background:#52B5A0">Economia Circolare</span>
+        <div class="more-card-title">Economia circolare nel settore manifatturiero: casi di eccellenza italiana</div>
+        <div class="more-card-meta">Andrea Bianchi · 10 Mar 2026</div>
+      </div>
+      <div class="more-card">
+        <div class="more-card-img" style="background:linear-gradient(135deg,#f4f0fc,#e4d8f8)">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9B8ED4" stroke-width="1" opacity=".4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <span class="more-card-tag" style="background:#9B8ED4">Stati Generali</span>
+        <div class="more-card-title">Green Economy 2026: verso un'agenda per la transizione giusta</div>
+        <div class="more-card-meta">Marco Verdi · 6 Mar 2026</div>
+      </div>
+      <div class="more-card">
+        <div class="more-card-img" style="background:linear-gradient(135deg,#fef4e0,#fce0b0)">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E8924A" stroke-width="1" opacity=".4"><path d="M3 17l2.5-7h13l2.5 7"/></svg>
+        </div>
+        <span class="more-card-tag" style="background:#E8924A">Mobilità</span>
+        <div class="more-card-title">Il PUMS nelle città medie: esperienze e sfide della pianificazione integrata</div>
+        <div class="more-card-meta">Sara Longo · 2 Mar 2026</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Active TOC on scroll
+const sections = document.querySelectorAll('h2[id]');
+const tocItems = document.querySelectorAll('.toc-item');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocItems.forEach(item => item.classList.remove('active'));
+      const active = document.querySelector(`.toc-item a[href="#${entry.target.id}"]`);
+      if (active) active.parentElement.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub Susdef · Italy for Climate 2025 — Presentazione Rapporto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #013E39; --accent: #D8EC28; --text: #1a1a1a; --muted: #6e7176;
+  --border: #e3e4e7; --hover: #f4f4f5; --surface: #fafafa;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: #fff; }
+
+/* ─── HEADER ─── */
+header { position: sticky; top: 0; z-index: 100; background: var(--brand); height: 64px; display: flex; align-items: center; padding: 0 48px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .04em; text-transform: uppercase; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s; }
+nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.header-cta { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 8px 18px; border-radius: 6px; text-decoration: none; }
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 48px; }
+.bc-list { display: flex; align-items: center; gap: 6px; list-style: none; }
+.bc-list li { font-size: 12px; color: var(--muted); }
+.bc-list li a { color: var(--brand); text-decoration: none; font-weight: 500; }
+.bc-sep { color: var(--border); }
+
+/* ─── EVENT HERO ─── */
+.event-hero { background: var(--brand); padding: 56px 0 0; }
+.event-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: end; }
+.event-type {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 16px;
+}
+.event-type-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.event-title { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 46px); font-weight: 400; color: #fff; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 16px; }
+.event-subtitle { font-size: 18px; color: rgba(255,255,255,.6); font-weight: 300; margin-bottom: 28px; line-height: 1.5; }
+
+.event-tags { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+.event-tag { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; display: inline-flex; align-items: center; gap: 5px; }
+.event-tag .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+.event-info-card {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px; padding: 28px; margin-bottom: 0; self-align: flex-end;
+}
+.event-info-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.event-info-row:last-child { margin-bottom: 0; }
+.info-icon { width: 32px; height: 32px; border-radius: 7px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.info-icon svg { width: 15px; height: 15px; color: rgba(255,255,255,.7); }
+.info-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 3px; }
+.info-val { font-size: 14px; color: #fff; font-weight: 500; line-height: 1.4; }
+.event-cta {
+  width: 100%; margin-top: 20px; padding: 14px;
+  background: var(--accent); color: var(--brand); border: none;
+  border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; cursor: pointer; transition: opacity .15s;
+}
+.event-cta:hover { opacity: .9; }
+.event-badge-row { display: flex; gap: 8px; margin-top: 12px; }
+.event-badge {
+  font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em;
+  padding: 5px 12px; border-radius: 20px; text-transform: uppercase;
+}
+.badge-hybrid { background: rgba(155,142,212,.2); color: #c4bbee; }
+.badge-free { background: rgba(216,236,40,.15); color: var(--accent); }
+
+.event-hero-bottom { padding: 32px 0; border-top: 1px solid rgba(255,255,255,.12); margin-top: 40px; }
+
+/* ─── TABS ─── */
+.tabs-bar { border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 64px; z-index: 50; }
+.tabs-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: flex; gap: 4px; }
+.tab { font-size: 14px; font-weight: 500; color: var(--muted); padding: 16px 20px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: all .15s; white-space: nowrap; }
+.tab.active { color: var(--brand); font-weight: 600; border-color: var(--brand); }
+.tab:hover:not(.active) { color: var(--text); background: var(--hover); border-radius: 8px 8px 0 0; }
+
+/* ─── CONTENT ─── */
+.event-content { max-width: 1200px; margin: 0 auto; padding: 56px 48px; display: grid; grid-template-columns: 1fr 340px; gap: 64px; align-items: start; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── INFO TAB ─── */
+.section-title { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--text); margin-bottom: 16px; }
+.event-body p { font-size: 16px; line-height: 1.75; color: #2d2d2d; margin-bottom: 18px; }
+.event-body h3 { font-size: 17px; font-weight: 700; color: var(--text); margin: 28px 0 10px; }
+.agenda-list { display: flex; flex-direction: column; gap: 0; margin-top: 24px; }
+.agenda-item { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.agenda-time { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--brand); padding-top: 2px; }
+.agenda-content { }
+.agenda-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.agenda-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.agenda-speaker { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 3px 10px; border-radius: 20px; }
+.agenda-speaker strong { color: var(--text); }
+.agenda-break { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 20px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ─── FEED TAB ─── */
+.feed-list { display: flex; flex-direction: column; gap: 20px; }
+.feed-item { border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.feed-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.feed-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+.feed-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.feed-time { font-size: 11px; color: var(--muted); margin-left: auto; }
+.feed-text { font-size: 14px; color: var(--text); line-height: 1.6; }
+.feed-img { width: 100%; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); aspect-ratio: 16/9; margin-top: 12px; display: flex; align-items: center; justify-content: center; }
+.feed-img svg { opacity: .3; }
+
+/* ─── DOCUMENTS TAB ─── */
+.doc-grid { display: flex; flex-direction: column; gap: 12px; }
+.doc-card { display: flex; gap: 16px; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: all .15s; }
+.doc-card:hover { border-color: var(--brand); background: rgba(1,62,57,.03); }
+.doc-icon { width: 44px; height: 44px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.doc-icon svg { width: 20px; height: 20px; color: var(--accent); }
+.doc-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+.doc-meta { font-size: 12px; color: var(--muted); }
+.doc-dl { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--brand); text-decoration: none; white-space: nowrap; padding: 6px 14px; border: 1px solid var(--border); border-radius: 6px; transition: all .15s; }
+.doc-dl:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* ─── VIDEO TAB ─── */
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.video-card { cursor: pointer; }
+.video-thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, #1a3a38, #013E39); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; position: relative; overflow: hidden; }
+.play-btn { width: 52px; height: 52px; background: rgba(255,255,255,.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,.3); transition: all .2s; }
+.video-card:hover .play-btn { background: var(--accent); border-color: var(--accent); }
+.video-card:hover .play-btn svg { color: var(--brand); }
+.play-btn svg { width: 20px; height: 20px; color: #fff; }
+.video-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 4px; transition: color .15s; }
+.video-card:hover .video-title { color: var(--brand); }
+.video-meta { font-size: 12px; color: var(--muted); }
+.video-dur { position: absolute; bottom: 8px; right: 8px; font-family: var(--mono); font-size: 11px; font-weight: 600; background: rgba(0,0,0,.6); color: #fff; padding: 2px 7px; border-radius: 4px; }
+
+/* ─── GALLERY TAB ─── */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.gallery-item { aspect-ratio: 4/3; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; cursor: pointer; overflow: hidden; display: flex; align-items: center; justify-content: center; transition: all .2s; }
+.gallery-item:hover { border-color: var(--brand); transform: scale(1.02); }
+.gallery-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+.gallery-inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 32px; opacity: .15; }
+
+/* ─── SIDEBAR ─── */
+.event-sidebar {}
+.sb-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.sb-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.speakers-list { display: flex; flex-direction: column; gap: 14px; }
+.speaker-item { display: flex; gap: 12px; align-items: center; }
+.sp-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+.sp-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.sp-role { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.org-list { display: flex; flex-direction: column; gap: 8px; }
+.org-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; }
+.org-logo { width: 32px; height: 32px; border-radius: 6px; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+.org-name { font-size: 13px; color: var(--text); font-weight: 500; }
+.related-list { display: flex; flex-direction: column; gap: 10px; }
+.rel-ev { display: flex; gap: 10px; cursor: pointer; padding: 8px; border-radius: 8px; transition: background .15s; }
+.rel-ev:hover { background: var(--hover); }
+.rel-ev-date { width: 40px; height: 40px; border-radius: 8px; background: var(--brand); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+.rel-ev-day { font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1; }
+.rel-ev-mon { font-size: 9px; color: rgba(255,255,255,.5); letter-spacing: .05em; text-transform: uppercase; }
+.rel-ev-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; transition: color .15s; }
+.rel-ev:hover .rel-ev-title { color: var(--brand); }
+.rel-ev-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+    <div><div class="logo-text">Susdef</div><div class="logo-sub">Sviluppo Sostenibile</div></div>
+  </a>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" class="active">Hub</a>
+    <a href="#">Aree Tematiche</a>
+    <a href="#">Progetti</a>
+    <a href="#">Documenti</a>
+    <a href="#">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<nav class="breadcrumb">
+  <ol class="bc-list">
+    <li><a href="#">Home</a></li><span class="bc-sep">›</span>
+    <li><a href="#">Hub</a></li><span class="bc-sep">›</span>
+    <li><a href="#">Eventi</a></li><span class="bc-sep">›</span>
+    <li>Italy for Climate 2025 — Presentazione Rapporto</li>
+  </ol>
+</nav>
+
+<!-- EVENT HERO -->
+<div class="event-hero">
+  <div class="event-hero-inner">
+    <div>
+      <div class="event-type"><span class="event-type-dot"></span>Hub · Evento</div>
+      <h1 class="event-title">Italy for Climate 2025 — Presentazione del Rapporto annuale</h1>
+      <p class="event-subtitle">I risultati del programma di monitoraggio della decarbonizzazione italiana. Dove siamo, dove dobbiamo andare.</p>
+      <div class="event-tags">
+        <span class="event-tag" style="background:#4A8FD4"><span class="dot" style="background:rgba(255,255,255,.5)"></span>Energia e Clima</span>
+        <span class="event-tag" style="background:#52B5A0"><span class="dot" style="background:rgba(255,255,255,.5)"></span>Economia Circolare</span>
+        <span class="event-tag" style="background:#E8924A"><span class="dot" style="background:rgba(255,255,255,.5)"></span>Mobilità</span>
+        <span class="event-tag" style="background:#7BC67A"><span class="dot" style="background:rgba(255,255,255,.5)"></span>Green City</span>
+      </div>
+    </div>
+    <div class="event-info-card">
+      <div class="event-info-row">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div><div class="info-label">Data</div><div class="info-val">7 Maggio 2026, ore 10:00 – 17:30</div></div>
+      </div>
+      <div class="event-info-row">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><div class="info-label">Luogo</div><div class="info-val">Palazzo delle Stelline<br>Corso Magenta 61, Milano</div></div>
+      </div>
+      <div class="event-info-row">
+        <div class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div><div class="info-label">Partecipanti</div><div class="info-val">412 iscritti · 80 posti streaming</div></div>
+      </div>
+      <div class="event-badge-row">
+        <span class="event-badge badge-hybrid">Ibrido</span>
+        <span class="event-badge badge-free">Ingresso libero</span>
+      </div>
+      <button class="event-cta">Registrati all'evento</button>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <div class="tab active" data-panel="info">Info</div>
+    <div class="tab" data-panel="feed">Feed live</div>
+    <div class="tab" data-panel="video">Video <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">3</span></div>
+    <div class="tab" data-panel="gallery">Gallery <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">14</span></div>
+    <div class="tab" data-panel="documenti">Documenti <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">5</span></div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="event-content">
+  <main>
+
+    <!-- INFO PANEL -->
+    <div class="tab-panel active" id="panel-info">
+      <div class="event-body">
+        <h2 class="section-title">L'evento</h2>
+        <p>Italy for Climate è il programma promosso dalla Fondazione per lo Sviluppo Sostenibile per misurare e accelerare la decarbonizzazione dell'economia italiana. Ogni anno, in occasione della presentazione del rapporto annuale, si riuniscono i principali attori della transizione ecologica per discutere i risultati raggiunti e le sfide che ci attendono.</p>
+        <p>L'edizione 2025 del rapporto analizza l'andamento delle emissioni di CO₂ in Italia, con focus speciale su energia, industria, trasporti e agricoltura. I dati aggiornati al 2024 mostrano un calo delle emissioni del 4.2% rispetto all'anno precedente, ma il ritmo di riduzione resta insufficiente per centrare gli obiettivi al 2030.</p>
+
+        <h3>Programma della giornata</h3>
+        <div class="agenda-list">
+          <div class="agenda-item">
+            <div class="agenda-time">09:30</div>
+            <div class="agenda-content"><div class="agenda-title">Registrazione e networking</div><div class="agenda-desc">Accoglienza partecipanti, coffee</div></div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10:00</div>
+            <div class="agenda-content">
+              <div class="agenda-title">Apertura istituzionale</div>
+              <div class="agenda-desc">Saluti di apertura e presentazione del programma</div>
+              <div><span class="agenda-speaker"><strong>Edo Ronchi</strong> · Presidente Susdef</span></div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">10:30</div>
+            <div class="agenda-content">
+              <div class="agenda-title">Presentazione del Rapporto Italy for Climate 2025</div>
+              <div class="agenda-desc">I dati chiave sulla decarbonizzazione italiana: trend, gap, opportunità per settore.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <span class="agenda-speaker"><strong>Giulia Rossi</strong> · Responsabile ricerca Susdef</span>
+                <span class="agenda-speaker"><strong>Andrea Bianchi</strong> · Analista senior</span>
+              </div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">12:00</div>
+            <div class="agenda-break">Pausa pranzo — buffet incluso per i partecipanti in presenza</div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">13:30</div>
+            <div class="agenda-content">
+              <div class="agenda-title">Tavola rotonda: industria e decarbonizzazione</div>
+              <div class="agenda-desc">CEO di settori hard-to-abate discutono le strategie concrete di riduzione delle emissioni al 2030.</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">15:30</div>
+            <div class="agenda-content">
+              <div class="agenda-title">Workshop paralleli (3 track)</div>
+              <div class="agenda-desc">Track A: Rinnovabili e grid · Track B: Edilizia ed efficienza · Track C: Mobilità e logistica</div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">17:00</div>
+            <div class="agenda-content">
+              <div class="agenda-title">Conclusioni e prossimi passi</div>
+              <div class="agenda-desc">Dichiarazioni, engagement raccolti nella giornata, roadmap per il 2026.</div>
+              <div><span class="agenda-speaker"><strong>Marco Verdi</strong> · Direttore Susdef</span></div>
+            </div>
+          </div>
+          <div class="agenda-item">
+            <div class="agenda-time">17:30</div>
+            <div class="agenda-break">Fine lavori · Aperitivo di networking (solo in presenza)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEED PANEL -->
+    <div class="tab-panel" id="panel-feed">
+      <div style="margin-bottom:20px;display:flex;align-items:center;gap:8px">
+        <div style="width:8px;height:8px;border-radius:50%;background:#4caf50;animation:pulse 1.5s infinite"></div>
+        <span style="font-size:13px;font-weight:600;color:#2e7d32">Live aggiornato</span>
+        <span style="font-size:12px;color:var(--muted);margin-left:8px">412 iscritti · 156 online adesso</span>
+      </div>
+      <style>@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}</style>
+      <div class="feed-list">
+        <div class="feed-item">
+          <div class="feed-header">
+            <div class="feed-avatar">GR</div>
+            <div><div class="feed-name">Giulia Rossi</div><div style="font-size:11px;color:var(--muted)">Responsabile ricerca</div></div>
+            <div class="feed-time">10:42</div>
+          </div>
+          <div class="feed-text">Presentiamo i dati chiave: nel 2024 le emissioni italiane sono scese a 364 Mt CO₂eq, il livello più basso dal 1990. Il settore energetico guida la riduzione con -8.4%, trainato dalle rinnovabili che ora coprono il 42% della produzione elettrica.</div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#52B5A0">AB</div>
+            <div><div class="feed-name">Andrea Bianchi</div><div style="font-size:11px;color:var(--muted)">Analista senior</div></div>
+            <div class="feed-time">10:58</div>
+          </div>
+          <div class="feed-text">La slide più discussa: il gap tra il ritmo attuale di riduzione delle emissioni e quello necessario per il target 2030. Servono ancora -12% in 5 anni.</div>
+          <div class="feed-img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        </div>
+        <div class="feed-item">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#9B8ED4">MV</div>
+            <div><div class="feed-name">Marco Verdi</div><div style="font-size:11px;color:var(--muted)">Direttore Susdef</div></div>
+            <div class="feed-time">11:20</div>
+          </div>
+          <div class="feed-text">Grande interesse per la tavola rotonda sui settori hard-to-abate. Acciaio, cemento e chimica insieme rappresentano il 28% delle emissioni industriali. La transizione richiede investimenti mirati e certezze normative.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO PANEL -->
+    <div class="tab-panel" id="panel-video">
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <span class="video-dur">42:18</span>
+          </div>
+          <div class="video-title">Presentazione del Rapporto Italy for Climate 2025 — highlights</div>
+          <div class="video-meta">Giulia Rossi · 7 Mag 2026 · 42 min</div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#1e3a38,#013E39)">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <span class="video-dur">1:18:44</span>
+          </div>
+          <div class="video-title">Tavola rotonda: industria e decarbonizzazione (registrazione integrale)</div>
+          <div class="video-meta">Panel · 7 Mag 2026 · 79 min</div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#2a3520,#1a2510)">
+            <div class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+            <span class="video-dur">28:52</span>
+          </div>
+          <div class="video-title">Keynote di chiusura — Marco Verdi, Direttore Susdef</div>
+          <div class="video-meta">Marco Verdi · 7 Mag 2026 · 29 min</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY PANEL -->
+    <div class="tab-panel" id="panel-gallery">
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background:linear-gradient(135deg,#e8f0e8,#d0e4d0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#e8f0f8,#d0e0f0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#f8f0e8,#f0e0d0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#f0e8f8,#e0d0f0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#e8f8e8,#d0f0d0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#f8e8e8,#f0d0d0)"><div class="gallery-inner">📸</div></div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,#e8e8f8,#d0d0f0)"><div class="gallery-inner">📸</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:20px;text-align:center">14 foto · Album completo disponibile per i partecipanti</p>
+    </div>
+
+    <!-- DOCUMENTI PANEL -->
+    <div class="tab-panel" id="panel-documenti">
+      <div class="doc-grid">
+        <div class="doc-card">
+          <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="doc-title">Italy for Climate 2025 — Rapporto integrale</div><div class="doc-meta">PDF · 8.4 MB · Susdef · 2026</div></div>
+          <a href="#" class="doc-dl">Scarica</a>
+        </div>
+        <div class="doc-card">
+          <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="doc-title">Presentazione — Slide ufficiali</div><div class="doc-meta">PDF · 12.1 MB · Susdef · 2026</div></div>
+          <a href="#" class="doc-dl">Scarica</a>
+        </div>
+        <div class="doc-card">
+          <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="doc-title">Executive Summary (IT + EN)</div><div class="doc-meta">PDF · 1.2 MB · Susdef · 2026</div></div>
+          <a href="#" class="doc-dl">Scarica</a>
+        </div>
+        <div class="doc-card">
+          <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/></svg></div>
+          <div><div class="doc-title">Dataset emissioni — Open data</div><div class="doc-meta">XLSX · 340 KB · Susdef · 2026</div></div>
+          <a href="#" class="doc-dl">Scarica</a>
+        </div>
+        <div class="doc-card">
+          <div class="doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+          <div><div class="doc-title">Press kit e comunicato stampa</div><div class="doc-meta">ZIP · 2.8 MB · Susdef · 2026</div></div>
+          <a href="#" class="doc-dl">Scarica</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="event-sidebar">
+    <div class="sb-card">
+      <div class="sb-title">Relatori</div>
+      <div class="speakers-list">
+        <div class="speaker-item"><div class="sp-avatar">ER</div><div><div class="sp-name">Edo Ronchi</div><div class="sp-role">Presidente, Fondazione Susdef</div></div></div>
+        <div class="speaker-item"><div class="sp-avatar" style="background:#4A8FD4">GR</div><div><div class="sp-name">Giulia Rossi</div><div class="sp-role">Resp. ricerca energia, Susdef</div></div></div>
+        <div class="speaker-item"><div class="sp-avatar" style="background:#52B5A0">AB</div><div><div class="sp-name">Andrea Bianchi</div><div class="sp-role">Analista senior, Susdef</div></div></div>
+        <div class="speaker-item"><div class="sp-avatar" style="background:#9B8ED4">MV</div><div><div class="sp-name">Marco Verdi</div><div class="sp-role">Direttore, Fondazione Susdef</div></div></div>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div class="sb-title">Organizzatori</div>
+      <div class="org-list">
+        <div class="org-item"><div class="org-logo">SD</div><div class="org-name">Fondazione Susdef</div></div>
+        <div class="org-item"><div class="org-logo">EC</div><div class="org-name">EU Climate Pact</div></div>
+        <div class="org-item"><div class="org-logo">CNA</div><div class="org-name">Confindustria</div></div>
+      </div>
+    </div>
+
+    <div class="sb-card">
+      <div class="sb-title">Altri eventi</div>
+      <div class="related-list">
+        <div class="rel-ev">
+          <div class="rel-ev-date"><div class="rel-ev-day">04</div><div class="rel-ev-mon">Apr</div></div>
+          <div><div class="rel-ev-title">Webinar: Neutralità climatica delle imprese</div><div class="rel-ev-meta">Online · 14:30</div></div>
+        </div>
+        <div class="rel-ev">
+          <div class="rel-ev-date"><div class="rel-ev-day">18</div><div class="rel-ev-mon">Apr</div></div>
+          <div><div class="rel-ev-title">Forum Economia Circolare</div><div class="rel-ev-meta">Roma · 09:00</div></div>
+        </div>
+        <div class="rel-ev">
+          <div class="rel-ev-date"><div class="rel-ev-day">22</div><div class="rel-ev-mon">Mag</div></div>
+          <div><div class="rel-ev-title">Corso: Pianificazione territoriale</div><div class="rel-ev-meta">Online · 09:00</div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+// Tab switching
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.tab-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panel = document.getElementById('panel-' + tab.dataset.panel);
+    if (panel) panel.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

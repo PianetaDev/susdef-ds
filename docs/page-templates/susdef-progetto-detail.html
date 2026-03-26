@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italy for Climate - Susdef Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #013E39;
+      --accent: #D8EC28;
+      --text: #1a1a1a;
+      --muted: #6e7176;
+      --border: #e3e4e7;
+      --hover: #f4f4f5;
+      --surface: #fafafa;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+      --serif: 'IBM Plex Serif', serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: white;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brand);
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .cta-header {
+      background: var(--accent);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .cta-header:hover {
+      background: #c5d91f;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 16px 40px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .breadcrumb a {
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: var(--muted);
+      margin: 0 8px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--brand);
+      color: white;
+      padding: 60px 40px;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .badge.flagship {
+      background: var(--accent);
+      color: var(--brand);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 48px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 28px;
+      max-width: 800px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .edition-selector {
+      display: flex;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: white;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--brand);
+      border-color: var(--accent);
+    }
+
+    .pill:hover:not(.active) {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-family: var(--mono);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4CAF50;
+      border-radius: 50%;
+    }
+
+    .period {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .area-dots {
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .area-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .area-dot:hover {
+      transform: scale(1.1);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--brand);
+    }
+
+    .btn-primary:hover {
+      background: #c5d91f;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 40px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 48px;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    p {
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    /* Objectives Grid */
+    .objectives {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .objective-card {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .objective-card h4 {
+      font-family: var(--serif);
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .objective-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    /* Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 32px 0;
+    }
+
+    .result-stat {
+      text-align: center;
+      padding: 24px;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .result-value {
+      font-family: var(--mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+
+    .result-label {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* Documents Section */
+    .documents-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .doc-item:hover {
+      background: var(--hover);
+    }
+
+    .doc-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--surface);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .doc-info {
+      flex: 1;
+    }
+
+    .doc-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .doc-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Hub Articles */
+    .hub-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .hub-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .hub-card:hover {
+      border-color: var(--brand);
+      box-shadow: 0 4px 12px rgba(1,62,57,0.08);
+    }
+
+    .hub-card-image {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, var(--brand) 0%, #0d3634 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+    }
+
+    .hub-card-content {
+      padding: 20px;
+    }
+
+    .hub-card-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .hub-card-excerpt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .sidebar-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      background: white;
+    }
+
+    .sidebar-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .info-row {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Edition Tabs */
+    .edition-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-button {
+      text-align: left;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tab-button:hover {
+      background: var(--hover);
+    }
+
+    .tab-button.active {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 12px 0;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .objectives {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hub-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 40px 20px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .container {
+        padding: 32px 20px;
+      }
+
+      .objectives {
+        grid-template-columns: 1fr;
+      }
+
+      .results-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hub-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="#" class="logo">
+        <div class="logo-icon">🍃</div>
+        <span>Susdef</span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#hub">Hub</a>
+        <a href="#aree">Aree Tematiche</a>
+        <a href="#progetti">Progetti</a>
+        <a href="#documenti">Documenti</a>
+        <a href="#fondazione">La Fondazione</a>
+      </nav>
+    </div>
+    <a href="#" class="cta-header">Come Aderire</a>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">Progetti</a>
+    <span>/</span>
+    <span>Italy for Climate</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-top">
+        <div class="badge flagship">
+          ★ FLAGSHIP
+        </div>
+      </div>
+
+      <h1>Italy for Climate</h1>
+
+      <p class="hero-subtitle">
+        Il principale programma per misurare e accelerare la decarbonizzazione italiana
+      </p>
+
+      <div class="hero-meta">
+        <div>
+          <div class="sec-label" style="color: rgba(255,255,255,0.7); margin-bottom: 8px;">Edizione</div>
+          <div class="edition-selector">
+            <button class="pill active">2025</button>
+            <button class="pill">2024</button>
+            <button class="pill">2023</button>
+          </div>
+        </div>
+
+        <div class="status">
+          <div class="status-dot"></div>
+          <span>Attivo</span>
+        </div>
+
+        <div class="period">Dal 2019 · In corso</div>
+      </div>
+
+      <div class="area-dots">
+        <div class="area-dot" style="background: #4A8FD4;" title="Energia">E</div>
+        <div class="area-dot" style="background: #52B5A0;" title="Economia Circolare">EC</div>
+        <div class="area-dot" style="background: #E8924A;" title="Mobilità">M</div>
+        <div class="area-dot" style="background: #7BC67A;" title="Green City">GC</div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary">Scarica rapporto 2025</button>
+        <button class="btn btn-secondary">Esplora edizione</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="grid-2">
+      <!-- Main Column -->
+      <div class="main-content">
+
+        <!-- Description -->
+        <section>
+          <div class="sec-label">Descrizione</div>
+          <p>
+            Italy for Climate è il programma di Fondazione Susdef che fornisce un quadro completo dello stato della transizione ecologica italiana attraverso misurazioni precise e indicatori quantitativi. Monitoriamo i progressi del nostro paese verso gli obiettivi climatici europei e globali, identificando gap, opportunità e necessari acceleramenti.
+          </p>
+          <p>
+            Il rapporto annuale esamina sei pilastri della decarbonizzazione: energia, mobilità, industria, agricoltura e uso del suolo, economia circolare e adattamento climatico. Coinvolgiamo esperti, decisori pubblici e privati per garantire la massima accuratezza e rilevanza delle analisi.
+          </p>
+        </section>
+
+        <!-- Objectives -->
+        <section>
+          <div class="sec-label">Obiettivi strategici</div>
+          <div class="objectives">
+            <div class="objective-card">
+              <h4>Misurazione Accurata</h4>
+              <p>Fornire dati affidabili e aggiornati sullo stato della decarbonizzazione italiana con metodologie rigorose.</p>
+            </div>
+            <div class="objective-card">
+              <h4>Accelerazione</h4>
+              <p>Identificare leve di accelerazione della transizione ecologica nei diversi settori economici.</p>
+            </div>
+            <div class="objective-card">
+              <h4>Governance</h4>
+              <p>Informare decisioni politiche e strategie aziendali attraverso evidenze basate su dati.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Results 2025 -->
+        <section>
+          <div class="sec-label">Risultati chiave 2025</div>
+          <div class="results-grid">
+            <div class="result-stat">
+              <div class="result-value">-4.2%</div>
+              <div class="result-label">Riduzione emissioni rispetto 2024</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-value">8.4 GW</div>
+              <div class="result-label">Rinnovabili installate nel 2025</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-value">42%</div>
+              <div class="result-label">Mix elettrico da fonti rinnovabili</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-value">184</div>
+              <div class="result-label">Pagine rapporto 2025</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Documents -->
+        <section>
+          <div class="sec-label">Rapporti e documenti</div>
+          <div class="documents-list">
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <div class="doc-title">Italy for Climate 2025</div>
+                <div class="doc-meta">PDF · 12.4 MB · 2025</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <div class="doc-title">Italy for Climate 2024</div>
+                <div class="doc-meta">PDF · 11.8 MB · 2024</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📄</div>
+              <div class="doc-info">
+                <div class="doc-title">Italy for Climate 2023</div>
+                <div class="doc-meta">PDF · 10.2 MB · 2023</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Hub Articles -->
+        <section>
+          <div class="sec-label">Articoli correlati dal Hub</div>
+          <div class="hub-cards">
+            <div class="hub-card">
+              <div class="hub-card-image">🌱</div>
+              <div class="hub-card-content">
+                <div class="hub-card-title">Decarbonizzazione industriale: i nuovi standard europei</div>
+                <div class="hub-card-excerpt">Analisi delle nuove normative EU sulla riduzione delle emissioni industriali e gli impatti sul tessuto produttivo italiano.</div>
+              </div>
+            </div>
+            <div class="hub-card">
+              <div class="hub-card-image">⚡</div>
+              <div class="hub-card-content">
+                <div class="hub-card-title">Transizione energetica: il ruolo dello stoccaggio</div>
+                <div class="hub-card-excerpt">Come le soluzioni di energy storage stanno rivoluzionando l'integrazione delle rinnovabili nel sistema elettrico.</div>
+              </div>
+            </div>
+            <div class="hub-card">
+              <div class="hub-card-image">🚗</div>
+              <div class="hub-card-content">
+                <div class="hub-card-title">Mobilità sostenibile: i dati del 2025</div>
+                <div class="hub-card-excerpt">Numeri e trends della mobilità a basse emissioni in Italia: auto elettriche, car sharing e mobilità attiva.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Project Info Card -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">Informazioni Progetto</div>
+
+          <div class="info-row">
+            <div class="info-label">Tipo</div>
+            <div class="info-value">Flagship</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Stato</div>
+            <div class="info-value" style="color: #4CAF50;">Attivo</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Periodo</div>
+            <div class="info-value">Dal 2019</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Coordinatore</div>
+            <div class="info-value">Giulia Rossi</div>
+          </div>
+
+          <div class="info-row">
+            <div class="info-label">Partner</div>
+            <div class="info-value">12 organizzazioni</div>
+          </div>
+        </div>
+
+        <!-- Editions Tabs -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">Edizioni disponibili</div>
+          <div class="edition-tabs">
+            <button class="tab-button active" onclick="toggleTab(event, 'ed-2025')">
+              <strong>2025</strong>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Edizione attuale</div>
+            </button>
+            <div id="ed-2025" class="tab-content active">
+              Rapporto completo con analisi della decarbonizzazione italiana al 2025, inclusi i nuovi dati sulle rinnovabili.
+            </div>
+
+            <button class="tab-button" onclick="toggleTab(event, 'ed-2024')">
+              <strong>2024</strong>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Precedente</div>
+            </button>
+            <div id="ed-2024" class="tab-content">
+              Rapporto 2024 con focus sulla transizione energetica e gli impatti delle politiche climatiche europee.
+            </div>
+
+            <button class="tab-button" onclick="toggleTab(event, 'ed-2023')">
+              <strong>2023</strong>
+              <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Archivio</div>
+            </button>
+            <div id="ed-2023" class="tab-content">
+              Rapporto 2023 con baseline della decarbonizzazione italiana prima dell'accelerazione del 2024-2025.
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Active Projects -->
+        <div class="sidebar-card">
+          <div class="sidebar-label">Progetti correlati</div>
+          <div class="edition-tabs">
+            <a href="#" style="text-decoration: none; color: inherit;">
+              <button class="tab-button" style="text-align: left; cursor: pointer;">
+                <strong>EcoCity Milano</strong>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Sostenibilità urbana</div>
+              </button>
+            </a>
+            <a href="#" style="text-decoration: none; color: inherit;">
+              <button class="tab-button" style="text-align: left; cursor: pointer;">
+                <strong>LIFE BEEodrop</strong>
+                <div style="font-size: 11px; color: var(--muted); margin-top: 4px;">Economia circolare</div>
+              </button>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    function toggleTab(e, tabId) {
+      const tabs = document.querySelectorAll('.tab-content');
+      const buttons = document.querySelectorAll('.tab-button');
+
+      // Close all tabs and deactivate buttons
+      tabs.forEach(tab => tab.classList.remove('active'));
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Open selected tab and activate button
+      document.getElementById(tabId).classList.add('active');
+      e.target.closest('.tab-button').classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

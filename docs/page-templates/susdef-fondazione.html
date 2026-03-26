@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susdef · La Fondazione</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #013E39; --accent: #D8EC28; --text: #1a1a1a; --muted: #6e7176;
+  --border: #e3e4e7; --hover: #f4f4f5; --surface: #fafafa;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+body { font-family: var(--font); color: var(--text); background: #fff; }
+
+header { position: sticky; top: 0; z-index: 100; background: var(--brand); height: 64px; display: flex; align-items: center; padding: 0 48px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .04em; text-transform: uppercase; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s; }
+nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.header-cta { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 8px 18px; border-radius: 6px; text-decoration: none; }
+
+/* ─── SUB NAV ─── */
+.sub-nav { background: var(--brand); border-top: 1px solid rgba(255,255,255,.1); padding: 0 48px; position: sticky; top: 64px; z-index: 90; }
+.sub-nav-inner { max-width: 1280px; margin: 0 auto; display: flex; gap: 0; }
+.sub-tab { font-size: 13px; color: rgba(255,255,255,.5); padding: 14px 18px; cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s; }
+.sub-tab.active { color: #fff; border-color: var(--accent); }
+.sub-tab:hover:not(.active) { color: rgba(255,255,255,.8); }
+
+/* ─── HERO ─── */
+.hero { background: var(--brand); padding: 64px 0 80px; }
+.hero-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 460px; gap: 80px; align-items: center; }
+.hero-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.hero-title { font-family: var(--serif); font-size: clamp(36px, 4vw, 54px); font-weight: 300; color: #fff; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 24px; }
+.hero-desc { font-size: 17px; color: rgba(255,255,255,.6); line-height: 1.65; margin-bottom: 36px; }
+.btn-primary { font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 13px 28px; border-radius: 7px; text-decoration: none; display: inline-block; }
+.btn-outline { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.25); padding: 13px 28px; border-radius: 7px; text-decoration: none; margin-left: 12px; display: inline-block; transition: all .15s; }
+.btn-outline:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+
+/* Mini mission card */
+.mission-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 32px; }
+.mc-quote { font-family: var(--serif); font-size: 20px; font-weight: 400; font-style: italic; color: rgba(255,255,255,.8); line-height: 1.5; margin-bottom: 20px; }
+.mc-author { font-size: 13px; color: rgba(255,255,255,.45); }
+.mc-sep { width: 48px; height: 2px; background: var(--accent); border-radius: 2px; margin: 20px 0; }
+.mc-year { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); }
+
+/* ─── STORIA ─── */
+.storia-section { padding: 100px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.sec-header { margin-bottom: 64px; }
+.sec-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.sec-title { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 300; color: var(--text); line-height: 1.2; letter-spacing: -.02em; }
+
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--brand)); }
+.timeline-item { position: relative; margin-bottom: 48px; }
+.timeline-item::before { content: ''; position: absolute; left: -28px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); border: 3px solid var(--accent); }
+.tl-year { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--brand); margin-bottom: 8px; }
+.tl-title { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.tl-desc { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+/* ─── TEAM ─── */
+.team-section { padding: 100px 0; background: var(--surface); }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.team-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: all .2s; }
+.team-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+.team-avatar { width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 700; color: #fff; }
+.team-info { padding: 20px; }
+.team-name { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--muted); line-height: 1.4; margin-bottom: 12px; }
+.team-areas { display: flex; gap: 4px; flex-wrap: wrap; }
+.team-area-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ─── PROGETTI SECTION ─── */
+.progetti-section { padding: 100px 0; }
+.proj-filters { display: flex; gap: 8px; margin-bottom: 40px; flex-wrap: wrap; }
+.pf-chip { font-size: 13px; padding: 7px 16px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; transition: all .15s; color: var(--muted); }
+.pf-chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+.proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.proj-card { border: 1px solid var(--border); border-radius: 14px; padding: 24px; cursor: pointer; transition: all .2s; }
+.proj-card:hover { border-color: transparent; box-shadow: 0 4px 24px rgba(0,0,0,.1); }
+.pc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.pc-type { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.pc-status { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+.status-active { background: #e8f5e9; color: #2e7d32; }
+.status-done { background: var(--surface); color: var(--muted); }
+.pc-title { font-family: var(--serif); font-size: 18px; font-weight: 400; color: var(--text); line-height: 1.4; margin-bottom: 10px; }
+.pc-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+.pc-areas { display: flex; gap: 5px; margin-bottom: 14px; }
+.pc-dot { width: 9px; height: 9px; border-radius: 50%; }
+.pc-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ─── SOCI ─── */
+.soci-section { padding: 100px 0; background: var(--surface); }
+.soci-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.socio-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; aspect-ratio: 3/2; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; }
+.socio-card:hover { border-color: var(--brand); box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.socio-name { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; padding: 8px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+    <div><div class="logo-text">Susdef</div><div class="logo-sub">Sviluppo Sostenibile</div></div>
+  </a>
+  <nav>
+    <a href="#">Home</a><a href="#">Hub</a><a href="#">Aree Tematiche</a>
+    <a href="#">Progetti</a><a href="#">Documenti</a><a href="#" class="active">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<div class="sub-nav">
+  <div class="sub-nav-inner">
+    <div class="sub-tab active">Chi siamo</div>
+    <div class="sub-tab">Progetti</div>
+    <div class="sub-tab">Aree Tematiche</div>
+    <div class="sub-tab">Soci</div>
+    <div class="sub-tab">Team</div>
+    <div class="sub-tab">Progetti Europei</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-label">Fondazione · Dal 1993</div>
+      <h1 class="hero-title">Pensare la transizione.<br>Costruire soluzioni.</h1>
+      <p class="hero-desc">La Fondazione per lo Sviluppo Sostenibile è il principale think-tank italiano per l'economia verde. Da oltre trent'anni lavoriamo con istituzioni, imprese e cittadini per accelerare la transizione ecologica dell'Italia.</p>
+      <a href="#" class="btn-primary">Come aderire</a>
+      <a href="#" class="btn-outline">I nostri progetti</a>
+    </div>
+    <div class="mission-card">
+      <div class="mc-quote">"La sostenibilità non è un costo per l'economia, ma la sua condizione di sopravvivenza e sviluppo."</div>
+      <div class="mc-sep"></div>
+      <div class="mc-author">Edo Ronchi, Presidente</div>
+      <div class="mc-year">Fondazione per lo Sviluppo Sostenibile · Roma, 1993</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORIA -->
+<section class="storia-section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start">
+      <div>
+        <div class="sec-header" style="margin-bottom:40px">
+          <div class="sec-label">La nostra storia</div>
+          <h2 class="sec-title">33 anni di impegno per la sostenibilità</h2>
+        </div>
+        <p style="font-size:17px;line-height:1.75;color:#2d2d2d;margin-bottom:20px">Fondata nel 1993, la Fondazione per lo Sviluppo Sostenibile ha accompagnato l'Italia attraverso i principali snodi della politica ambientale: dal Protocollo di Kyoto al Green Deal europeo, dall'Agenda 2030 al PNIEC.</p>
+        <p style="font-size:17px;line-height:1.75;color:#2d2d2d;margin-bottom:20px">Oggi siamo un punto di riferimento riconosciuto per istituzioni, imprese e media su temi come la transizione energetica, l'economia circolare, la mobilità sostenibile e le politiche climatiche.</p>
+        <p style="font-size:17px;line-height:1.75;color:#2d2d2d">Il nostro approccio combina rigore scientifico, visione sistemica e capacità di dialogo con tutti gli attori della transizione ecologica.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="tl-year">1993</div><div class="tl-title">Fondazione</div><div class="tl-desc">Costituzione della Fondazione per lo Sviluppo Sostenibile con sede a Roma.</div></div>
+        <div class="timeline-item"><div class="tl-year">2001</div><div class="tl-title">Stati Generali della Green Economy</div><div class="tl-desc">Primo forum nazionale sull'economia verde, ora appuntamento annuale di riferimento.</div></div>
+        <div class="timeline-item"><div class="tl-year">2008</div><div class="tl-title">Rapporto sullo Stato della Green Economy</div><div class="tl-desc">Lancio del rapporto annuale sull'economia verde in Italia, oggi alla XIX edizione.</div></div>
+        <div class="timeline-item"><div class="tl-year">2015</div><div class="tl-title">Accordo di Parigi</div><div class="tl-desc">Supporto tecnico alla delegazione italiana alle negoziazioni sul clima di Parigi.</div></div>
+        <div class="timeline-item"><div class="tl-year">2019</div><div class="tl-title">Italy for Climate</div><div class="tl-desc">Lancio del programma di monitoraggio della decarbonizzazione italiana.</div></div>
+        <div class="timeline-item"><div class="tl-year">2024</div><div class="tl-title">30 anni — Nuovo digitale</div><div class="tl-desc">Rilancio della piattaforma digitale e dell'Hub di conoscenza susdef.it.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-label">Le persone</div>
+      <h2 class="sec-title">Il team Susdef</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a5a3a,#013E39)">ER</div>
+        <div class="team-info">
+          <div class="team-name">Edo Ronchi</div>
+          <div class="team-role">Presidente e Fondatore</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#4A8FD4"></div><div class="team-area-dot" style="background:#9B8ED4"></div><div class="team-area-dot" style="background:#52B5A0"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#2a5a7a,#4A8FD4)">MV</div>
+        <div class="team-info">
+          <div class="team-name">Marco Verdi</div>
+          <div class="team-role">Direttore Generale</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#4A8FD4"></div><div class="team-area-dot" style="background:#52B5A0"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a5a5a,#4A8FD4)">GR</div>
+        <div class="team-info">
+          <div class="team-name">Giulia Rossi</div>
+          <div class="team-role">Responsabile ricerca Energia e Clima</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#4A8FD4"></div><div class="team-area-dot" style="background:#E8924A"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#2a5a3a,#52B5A0)">AB</div>
+        <div class="team-info">
+          <div class="team-name">Andrea Bianchi</div>
+          <div class="team-role">Analista senior, Economia Circolare</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#52B5A0"></div><div class="team-area-dot" style="background:#E85A8A"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#5a3a2a,#E8924A)">SL</div>
+        <div class="team-info">
+          <div class="team-name">Sara Longo</div>
+          <div class="team-role">Ricercatrice Mobilità e Green City</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#E8924A"></div><div class="team-area-dot" style="background:#7BC67A"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#3a2a5a,#9B8ED4)">FM</div>
+        <div class="team-info">
+          <div class="team-name">Federica Mancini</div>
+          <div class="team-role">Responsabile eventi e comunicazione</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#9B8ED4"></div><div class="team-area-dot" style="background:#E85A8A"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#3a5a1a,#7BC67A)">LC</div>
+        <div class="team-info">
+          <div class="team-name">Luca Conti</div>
+          <div class="team-role">Ricercatore Agroecologia</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#C8D84A"></div><div class="team-area-dot" style="background:#7BC67A"></div></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#5a1a2a,#E85A8A)">VT</div>
+        <div class="team-info">
+          <div class="team-name">Valentina Tosi</div>
+          <div class="team-role">Resp. progetti europei</div>
+          <div class="team-areas"><div class="team-area-dot" style="background:#E85A8A"></div><div class="team-area-dot" style="background:#52B5A0"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGETTI -->
+<section class="progetti-section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px">
+      <div>
+        <div class="sec-label">385 totali</div>
+        <h2 class="sec-title">Progetti</h2>
+      </div>
+      <a href="#" style="font-size:14px;font-weight:600;color:var(--brand);text-decoration:none">Tutti i progetti →</a>
+    </div>
+    <div class="proj-filters">
+      <div class="pf-chip active">Tutti</div>
+      <div class="pf-chip">In corso</div>
+      <div class="pf-chip">Flagship</div>
+      <div class="pf-chip">Europei</div>
+      <div class="pf-chip">Conclusi</div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:#D8A020">★ Flagship</span><span class="pc-status status-active">Attivo</span></div>
+        <h3 class="pc-title">Italy for Climate</h3>
+        <p class="pc-desc">Programma di monitoraggio della decarbonizzazione italiana. Rapporto annuale, dataset open, eventi di lancio.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#4A8FD4"></div><div class="pc-dot" style="background:#52B5A0"></div><div class="pc-dot" style="background:#E8924A"></div><div class="pc-dot" style="background:#7BC67A"></div></div>
+        <div class="pc-meta">Dal 2019 · Annuale</div>
+      </div>
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:#D8A020">★ Flagship</span><span class="pc-status status-active">Attivo</span></div>
+        <h3 class="pc-title">Stati Generali della Green Economy</h3>
+        <p class="pc-desc">Forum nazionale annuale sull'economia verde. XII edizione 2026 in programma a Rimini.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#9B8ED4"></div><div class="pc-dot" style="background:#52B5A0"></div></div>
+        <div class="pc-meta">Dal 2001 · Annuale</div>
+      </div>
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:var(--muted)">◆ Progetto</span><span class="pc-status status-active">Attivo</span></div>
+        <h3 class="pc-title">EcoCity Milano</h3>
+        <p class="pc-desc">Piano integrato per la mobilità green e le infrastrutture verdi nella Città Metropolitana.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#7BC67A"></div><div class="pc-dot" style="background:#E8924A"></div></div>
+        <div class="pc-meta">2024–2026</div>
+      </div>
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:#1565c0">🇪🇺 EU LIFE</span><span class="pc-status status-active">Attivo</span></div>
+        <h3 class="pc-title">LIFE BEEodrop</h3>
+        <p class="pc-desc">Ripristino degli habitat pollinatori nelle aree urbane e periurbane italiane ed europee.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#52B5A0"></div><div class="pc-dot" style="background:#C8D84A"></div></div>
+        <div class="pc-meta">2023–2026 · LIFE Program</div>
+      </div>
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:#1565c0">🇪🇺 EU LIFE</span><span class="pc-status status-active">Attivo</span></div>
+        <h3 class="pc-title">COASTTRUST</h3>
+        <p class="pc-desc">Approcci integrati per la gestione delle zone costiere nell'era dei cambiamenti climatici.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#4A8FD4"></div><div class="pc-dot" style="background:#7BC67A"></div></div>
+        <div class="pc-meta">2022–2025 · LIFE Program</div>
+      </div>
+      <div class="proj-card">
+        <div class="pc-top"><span class="pc-type" style="color:var(--muted)">◆ Progetto</span><span class="pc-status status-done">Concluso</span></div>
+        <h3 class="pc-title">PSLifestyle</h3>
+        <p class="pc-desc">Promozione di stili di vita sostenibili nelle scuole superiori: programma pilota in 5 regioni.</p>
+        <div class="pc-areas"><div class="pc-dot" style="background:#E85050"></div><div class="pc-dot" style="background:#7BC67A"></div></div>
+        <div class="pc-meta">2021–2024 · Concluso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCI -->
+<section class="soci-section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px">
+      <div>
+        <div class="sec-label">214 organizzazioni</div>
+        <h2 class="sec-title">I nostri Soci</h2>
+        <p style="font-size:16px;color:var(--muted);margin-top:8px;max-width:480px">Imprese, enti pubblici, università e associazioni che condividono la missione Susdef e contribuiscono al cambiamento.</p>
+      </div>
+      <a href="#" style="font-size:14px;font-weight:600;color:var(--brand);text-decoration:none">Come aderire →</a>
+    </div>
+    <div class="soci-grid">
+      <div class="socio-card"><div class="socio-name">Enel Green Power</div></div>
+      <div class="socio-card"><div class="socio-name">Eni Versalis</div></div>
+      <div class="socio-card"><div class="socio-name">SNAM</div></div>
+      <div class="socio-card"><div class="socio-name">Comune di Milano</div></div>
+      <div class="socio-card"><div class="socio-name">Regione Toscana</div></div>
+      <div class="socio-card"><div class="socio-name">Legambiente</div></div>
+      <div class="socio-card"><div class="socio-name">WWF Italia</div></div>
+      <div class="socio-card"><div class="socio-name">Politecnico di Milano</div></div>
+      <div class="socio-card"><div class="socio-name">ENEA</div></div>
+      <div class="socio-card"><div class="socio-name">Confindustria</div></div>
+      <div class="socio-card"><div class="socio-name">CNA Nazionale</div></div>
+      <div class="socio-card" style="border-style:dashed;opacity:.5"><div class="socio-name">+ 202 soci →</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.sub-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+document.querySelectorAll('.pf-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.pf-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

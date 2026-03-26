@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susdef · Energia e Clima</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --brand: #013E39; --accent: #D8EC28; --text: #1a1a1a; --muted: #6e7176;
+  --border: #e3e4e7; --hover: #f4f4f5; --surface: #fafafa;
+  --area: #4A8FD4; --area-light: #e8f2fc; --area-dark: #1a5a9a;
+  --font: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'IBM Plex Serif', Georgia, serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+body { font-family: var(--font); color: var(--text); background: #fff; }
+
+header { position: sticky; top: 0; z-index: 100; background: var(--brand); height: 64px; display: flex; align-items: center; padding: 0 48px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 16px; height: 16px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; }
+.logo-sub { font-size: 10px; color: rgba(255,255,255,.45); letter-spacing: .04em; text-transform: uppercase; }
+nav { display: flex; gap: 4px; flex: 1; }
+nav a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.65); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: all .15s; }
+nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,.1); }
+.header-cta { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--accent); color: var(--brand); padding: 8px 18px; border-radius: 6px; text-decoration: none; }
+
+.breadcrumb { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 48px; }
+.bc-list { display: flex; align-items: center; gap: 6px; list-style: none; }
+.bc-list li { font-size: 12px; color: var(--muted); }
+.bc-list li a { color: var(--brand); text-decoration: none; font-weight: 500; }
+.bc-sep { color: var(--border); }
+
+/* ─── AREA HERO ─── */
+.area-hero {
+  background: linear-gradient(135deg, var(--area-dark) 0%, var(--area) 100%);
+  padding: 56px 0;
+}
+.area-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
+.area-label { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.area-label-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.7); }
+.area-title { font-family: var(--serif); font-size: clamp(36px, 4vw, 52px); font-weight: 300; color: #fff; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 20px; }
+.area-desc { font-size: 17px; color: rgba(255,255,255,.7); line-height: 1.65; max-width: 520px; }
+
+.area-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.15); border-radius: 12px; overflow: hidden; }
+.area-stat { background: rgba(255,255,255,.1); padding: 20px; text-align: center; }
+.area-stat-val { font-family: var(--serif); font-size: 36px; font-weight: 600; color: #fff; line-height: 1; margin-bottom: 4px; }
+.area-stat-label { font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.3; }
+
+/* ─── TABS ─── */
+.tabs-bar { border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 64px; z-index: 50; }
+.tabs-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; display: flex; }
+.tab { font-size: 14px; font-weight: 500; color: var(--muted); padding: 16px 20px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; transition: all .15s; }
+.tab.active { color: var(--area-dark); font-weight: 600; border-color: var(--area); }
+
+/* ─── CONTENT ─── */
+.area-content { max-width: 1200px; margin: 0 auto; padding: 56px 48px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── INFO TAB ─── */
+.info-layout { display: grid; grid-template-columns: 1fr 320px; gap: 64px; }
+.info-body h2 { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--text); margin-bottom: 16px; }
+.info-body p { font-size: 16px; line-height: 1.75; color: #2d2d2d; margin-bottom: 18px; }
+.info-body ul { padding-left: 20px; margin-bottom: 18px; }
+.info-body li { font-size: 16px; line-height: 1.75; color: #2d2d2d; margin-bottom: 6px; }
+.highlight-box { background: var(--area-light); border-left: 4px solid var(--area); border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 28px 0; }
+.highlight-box p { font-size: 16px; color: var(--area-dark); margin: 0; line-height: 1.6; }
+.related-projects { margin-top: 48px; }
+.rp-title { font-family: var(--serif); font-size: 20px; font-weight: 400; margin-bottom: 20px; }
+.rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.rp-card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; cursor: pointer; transition: all .15s; }
+.rp-card:hover { border-color: var(--area); }
+.rp-type { font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.rp-title-sm { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+.rp-meta { font-size: 12px; color: var(--muted); }
+
+/* Sidebar */
+.info-sidebar {}
+.sb-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.sb-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.sb-kpi-list { display: flex; flex-direction: column; gap: 12px; }
+.sb-kpi { }
+.sb-kpi-val { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--area); line-height: 1; }
+.sb-kpi-label { font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.sb-kpi-trend { font-family: var(--mono); font-size: 11px; font-weight: 600; margin-top: 4px; }
+.trend-pos { color: #2e7d32; }
+.trend-neg { color: #c62828; }
+.other-areas { display: flex; flex-direction: column; gap: 6px; }
+.other-area { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; transition: background .15s; }
+.other-area:hover { background: var(--hover); }
+.oa-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.oa-name { font-size: 13px; color: var(--text); font-weight: 500; }
+
+/* ─── FEED TAB ─── */
+.feed-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
+.feed-main { }
+.feed-filter { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.feed-chip { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--border); cursor: pointer; transition: all .15s; color: var(--muted); }
+.feed-chip.active { background: var(--area); color: #fff; border-color: var(--area); }
+.feed-list { display: flex; flex-direction: column; gap: 20px; }
+.feed-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all .2s; }
+.feed-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.fc-img { width: 100%; aspect-ratio: 16/9; background: var(--area-light); display: flex; align-items: center; justify-content: center; }
+.fc-body { padding: 16px; }
+.fc-type { font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--area); margin-bottom: 8px; }
+.fc-title { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--text); line-height: 1.4; margin-bottom: 8px; transition: color .15s; }
+.feed-card:hover .fc-title { color: var(--area-dark); }
+.fc-meta { font-size: 12px; color: var(--muted); }
+
+.feed-aside {}
+.fa-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.fa-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 14px; }
+.top-doc-list { display: flex; flex-direction: column; gap: 10px; }
+.top-doc { display: flex; gap: 10px; cursor: pointer; }
+.td-rank { font-family: var(--mono); font-size: 20px; font-weight: 600; color: var(--area); opacity: .3; min-width: 24px; }
+.td-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.3; transition: color .15s; }
+.top-doc:hover .td-title { color: var(--area-dark); }
+.td-dl { font-size: 11px; color: var(--muted); }
+
+/* ─── DOCUMENTI TAB ─── */
+.docs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.docs-count { font-size: 14px; color: var(--muted); }
+.docs-grid-sm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.doc-sm-card { border: 1px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: all .15s; }
+.doc-sm-card:hover { border-color: var(--area); transform: translateY(-1px); }
+.dsc-badge { font-family: var(--mono); font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; margin-bottom: 10px; display: inline-block; }
+.dsc-title { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 8px; }
+.dsc-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.dsc-dl { font-size: 12px; font-weight: 600; color: var(--area); text-decoration: none; }
+
+/* ─── EVENTI TAB ─── */
+.eventi-list { display: flex; flex-direction: column; gap: 0; }
+.evento-row { display: grid; grid-template-columns: 72px 1fr auto; gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .1s; }
+.evento-row:hover { background: var(--hover); margin: 0 -16px; padding: 18px 16px; border-radius: 8px; }
+.ev-date { text-align: center; background: var(--area-light); border: 1px solid var(--area); border-radius: 8px; padding: 8px; }
+.ev-day { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--area-dark); line-height: 1; }
+.ev-month { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--area); }
+.ev-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.ev-meta { font-size: 13px; color: var(--muted); }
+.ev-badge { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+    <div><div class="logo-text">Susdef</div><div class="logo-sub">Sviluppo Sostenibile</div></div>
+  </a>
+  <nav>
+    <a href="#">Home</a><a href="#">Hub</a>
+    <a href="#" class="active">Aree Tematiche</a>
+    <a href="#">Progetti</a><a href="#">Documenti</a><a href="#">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<nav class="breadcrumb">
+  <ol class="bc-list">
+    <li><a href="#">Home</a></li><span class="bc-sep">›</span>
+    <li><a href="#">Aree Tematiche</a></li><span class="bc-sep">›</span>
+    <li>Energia e Clima</li>
+  </ol>
+</nav>
+
+<div class="area-hero">
+  <div class="area-hero-inner">
+    <div>
+      <div class="area-label"><span class="area-label-dot"></span>Area Tematica</div>
+      <h1 class="area-title">Energia e Clima</h1>
+      <p class="area-desc">Ricerca, analisi e proposte per la transizione energetica italiana: rinnovabili, efficienza, mercati dell'energia e politiche climatiche nazionali ed europee.</p>
+    </div>
+    <div class="area-stats">
+      <div class="area-stat"><div class="area-stat-val">48</div><div class="area-stat-label">Progetti attivi e conclusi</div></div>
+      <div class="area-stat"><div class="area-stat-val">92</div><div class="area-stat-label">Documenti pubblicati</div></div>
+      <div class="area-stat"><div class="area-stat-val">148</div><div class="area-stat-label">Articoli Hub</div></div>
+      <div class="area-stat"><div class="area-stat-val">24</div><div class="area-stat-label">Eventi organizzati</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <div class="tab active" data-panel="info">Info</div>
+    <div class="tab" data-panel="feed">Feed <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">148</span></div>
+    <div class="tab" data-panel="eventi">Eventi <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">24</span></div>
+    <div class="tab" data-panel="documenti">Documenti <span style="font-family:var(--mono);font-size:10px;background:var(--surface);border:1px solid var(--border);padding:1px 6px;border-radius:4px;margin-left:4px;color:var(--muted)">92</span></div>
+  </div>
+</div>
+
+<div class="area-content">
+  <!-- INFO TAB -->
+  <div class="tab-panel active" id="panel-info">
+    <div class="info-layout">
+      <div class="info-body">
+        <h2>L'area tematica</h2>
+        <p>L'area Energia e Clima di Susdef concentra la propria attività di ricerca e advocacy sulla transizione energetica italiana, monitorando l'andamento delle emissioni di gas serra, analizzando le politiche energetiche e formulando proposte per accelerare la decarbonizzazione.</p>
+        <p>Il lavoro copre l'intera filiera energetica: dalla produzione rinnovabile alla trasmissione e distribuzione, dall'efficienza negli usi finali alla governance dei mercati europei dell'energia. Particolare attenzione è dedicata al monitoraggio del PNIEC e all'analisi degli impatti sociali ed economici della transizione.</p>
+
+        <div class="highlight-box">
+          <p>In questa area tematica converge il lavoro del programma di punta <strong>Italy for Climate</strong>, il principale strumento di misurazione della decarbonizzazione italiana sviluppato da Susdef dal 2019.</p>
+        </div>
+
+        <h2>Temi chiave</h2>
+        <ul>
+          <li>Energie rinnovabili: fotovoltaico, eolico, idroelettrico e geotermico</li>
+          <li>Efficienza energetica negli edifici e nell'industria</li>
+          <li>Mercati europei dell'energia e sicurezza energetica</li>
+          <li>Stoccaggio di energia e flessibilità della rete</li>
+          <li>Idrogeno verde e e-fuel</li>
+          <li>Politiche climatiche nazionali ed europee (PNIEC, EU ETS, Fit for 55)</li>
+          <li>Finanza per la transizione energetica</li>
+        </ul>
+
+        <div class="related-projects">
+          <h2 class="rp-title">Progetti principali</h2>
+          <div class="rp-grid">
+            <div class="rp-card">
+              <div class="rp-type">★ Flagship · In corso</div>
+              <div class="rp-title-sm">Italy for Climate</div>
+              <div class="rp-meta">Monitoraggio annuale · Dal 2019</div>
+            </div>
+            <div class="rp-card">
+              <div class="rp-type">◆ Progetto · Concluso</div>
+              <div class="rp-title-sm">ReNEWABLE Cities — Comuni in transizione</div>
+              <div class="rp-meta">2022–2024 · 15 Comuni</div>
+            </div>
+            <div class="rp-card">
+              <div class="rp-type">◆ Progetto · In corso</div>
+              <div class="rp-title-sm">LIFE SolarVille — Comunità energetiche</div>
+              <div class="rp-meta">2024–2027 · EU LIFE</div>
+            </div>
+            <div class="rp-card">
+              <div class="rp-type">◆ Progetto · In corso</div>
+              <div class="rp-title-sm">Rinnovabili e procedure autorizzative</div>
+              <div class="rp-meta">2025–2026 · Ricerca</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-sidebar">
+        <div class="sb-block">
+          <div class="sb-title">Indicatori chiave 2024</div>
+          <div class="sb-kpi-list">
+            <div class="sb-kpi">
+              <div class="sb-kpi-val">42%</div>
+              <div class="sb-kpi-label">Quota rinnovabili su produzione elettrica</div>
+              <div class="sb-kpi-trend trend-pos">↑ +5.4pp vs 2023</div>
+            </div>
+            <div class="sb-kpi">
+              <div class="sb-kpi-val">8.4 GW</div>
+              <div class="sb-kpi-label">Nuova capacità rinnovabile installata</div>
+              <div class="sb-kpi-trend trend-pos">↑ +28% vs 2023</div>
+            </div>
+            <div class="sb-kpi">
+              <div class="sb-kpi-val">-8.4%</div>
+              <div class="sb-kpi-label">Riduzione emissioni settore energetico</div>
+              <div class="sb-kpi-trend trend-pos">↑ Miglior risultato dal 2010</div>
+            </div>
+            <div class="sb-kpi">
+              <div class="sb-kpi-val">23 GW</div>
+              <div class="sb-kpi-label">Gap rinnovabili da installare al 2030</div>
+              <div class="sb-kpi-trend trend-neg">↓ Ancora insufficiente</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-block">
+          <div class="sb-title">Altre aree tematiche</div>
+          <div class="other-areas">
+            <div class="other-area"><div class="oa-dot" style="background:#52B5A0"></div><div class="oa-name">Economia Circolare</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#E8924A"></div><div class="oa-name">Mobilità Sostenibile</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#7BC67A"></div><div class="oa-name">Green City</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#C8D84A"></div><div class="oa-name">Agroecologia</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#9B8ED4"></div><div class="oa-name">Stati Generali</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#E85A8A"></div><div class="oa-name">Ecoinnovazione</div></div>
+            <div class="other-area"><div class="oa-dot" style="background:#E85050"></div><div class="oa-name">Corsi di Formazione</div></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- FEED TAB -->
+  <div class="tab-panel" id="panel-feed">
+    <div class="feed-grid">
+      <div class="feed-main">
+        <div class="feed-filter">
+          <div class="feed-chip active">Tutto</div>
+          <div class="feed-chip">Articoli</div>
+          <div class="feed-chip">Video</div>
+          <div class="feed-chip">Gallery</div>
+        </div>
+        <div class="feed-list">
+          <div class="feed-card">
+            <div class="fc-img"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4A8FD4" stroke-width="1" opacity=".5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="fc-body">
+              <div class="fc-type">Articolo · 14 Mar 2026</div>
+              <div class="fc-title">Il Piano Nazionale Integrato Energia e Clima: dove siamo e dove dobbiamo andare</div>
+              <div class="fc-meta">Giulia Rossi · 8 min lettura</div>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div class="fc-img" style="background:linear-gradient(135deg,#dff4d4,#c0e8a8)"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4A8FD4" stroke-width="1" opacity=".3"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <div class="fc-body">
+              <div class="fc-type">Articolo · 28 Feb 2026</div>
+              <div class="fc-title">Idrogeno verde: tra promesse industriali e sfide infrastrutturali in Italia</div>
+              <div class="fc-meta">Andrea Bianchi · 6 min lettura</div>
+            </div>
+          </div>
+          <div class="feed-card">
+            <div class="fc-body" style="padding:20px">
+              <div class="fc-type">Video · 7 Mag 2026</div>
+              <div class="fc-title">Italy for Climate 2025 — Presentazione del Rapporto (registrazione integrale)</div>
+              <div class="fc-meta">42 min · 1.847 visualizzazioni</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="feed-aside">
+        <div class="fa-block">
+          <div class="fa-title">Documenti più scaricati</div>
+          <div class="top-doc-list">
+            <div class="top-doc"><div class="td-rank">1</div><div><div class="td-title">Italy for Climate 2025</div><div class="td-dl">2.847 download</div></div></div>
+            <div class="top-doc"><div class="td-rank">2</div><div><div class="td-title">Riforma autorizzazioni rinnovabili</div><div class="td-dl">1.204 download</div></div></div>
+            <div class="top-doc"><div class="td-rank">3</div><div><div class="td-title">Idrogeno verde — analisi costi</div><div class="td-dl">986 download</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTI TAB -->
+  <div class="tab-panel" id="panel-eventi">
+    <div class="eventi-list">
+      <div class="evento-row">
+        <div class="ev-date"><div class="ev-day">04</div><div class="ev-month">Apr</div></div>
+        <div><div class="ev-title">Webinar: Neutralità climatica delle imprese — obblighi e opportunità</div><div class="ev-meta">Online · 14:30 · Energia e Clima</div></div>
+        <div class="ev-badge" style="background:#e8f5e9;color:#2e7d32">Online</div>
+      </div>
+      <div class="evento-row">
+        <div class="ev-date"><div class="ev-day">07</div><div class="ev-month">Mag</div></div>
+        <div><div class="ev-title">Italy for Climate 2025 — Presentazione del Rapporto annuale</div><div class="ev-meta">Milano, Palazzo delle Stelline · 10:00 – 17:30</div></div>
+        <div class="ev-badge" style="background:#f3e5f5;color:#6a1b9a">Ibrido</div>
+      </div>
+      <div class="evento-row">
+        <div class="ev-date"><div class="ev-day">15</div><div class="ev-month">Giu</div></div>
+        <div><div class="ev-title">Forum Energia: rinnovabili e sicurezza energetica</div><div class="ev-meta">Roma · 09:00 – 18:00</div></div>
+        <div class="ev-badge" style="background:#e3f2fd;color:#1565c0">In presenza</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCUMENTI TAB -->
+  <div class="tab-panel" id="panel-documenti">
+    <div class="docs-header">
+      <span class="docs-count">92 documenti · Area Energia e Clima</span>
+      <a href="#" style="font-size:13px;font-weight:600;color:var(--brand);text-decoration:none">Vedi tutti →</a>
+    </div>
+    <div class="docs-grid-sm">
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#e8f0e8;color:#2e5e28">Rapporto</span>
+        <div class="dsc-title">Italy for Climate 2025 — La decarbonizzazione italiana</div>
+        <div class="dsc-meta"><span>2026 · 184 pp</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#e8f0f8;color:#1a4a7e">Policy Brief</span>
+        <div class="dsc-title">Riforma delle autorizzazioni per le energie rinnovabili</div>
+        <div class="dsc-meta"><span>2026 · 28 pp</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#fff4e0;color:#7e4e10">Working Paper</span>
+        <div class="dsc-title">Idrogeno verde in Italia: analisi dei costi al 2030</div>
+        <div class="dsc-meta"><span>2025 · 64 pp</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#e8f8f8;color:#1e5e5e">Dataset</span>
+        <div class="dsc-title">Emissioni italiane per settore 1990–2024</div>
+        <div class="dsc-meta"><span>2026 · XLSX</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#e8f0e8;color:#2e5e28">Rapporto</span>
+        <div class="dsc-title">Italy for Climate 2024 — Rapporto annuale</div>
+        <div class="dsc-meta"><span>2025 · 176 pp</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+      <div class="doc-sm-card">
+        <span class="dsc-badge" style="background:#f4f0fc;color:#4a3e8e">Ricerca</span>
+        <div class="dsc-title">Comunità energetiche in Italia: stato e prospettive</div>
+        <div class="dsc-meta"><span>2025 · 92 pp</span><a href="#" class="dsc-dl">Scarica</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.panel).classList.add('active');
+  });
+});
+document.querySelectorAll('.feed-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.feed-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

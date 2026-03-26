@@ -1,7 +1,7 @@
 /**
  * Susdef · Admin & CMS Stories
  * ─────────────────────────────────
- * Page templates per il pannello di amministrazione
+ * Page templates per il pannello di amministrazione e le pagine pubbliche
  * Fondazione per lo Sviluppo Sostenibile (susdef.it) — Tier T1.
  */
 
@@ -21,7 +21,7 @@ export default {
   },
 };
 
-/* ─── DASHBOARD ─── */
+/* ─── ADMIN BE ─── */
 
 export const T1_Dashboard = {
   name: '★ T1 · Dashboard admin',
@@ -49,7 +49,7 @@ AI pipeline queue, quick create, recenti, workflow bar.
   },
 };
 
-/* ─── COLLEZIONI ─── */
+/* ─── CMS COLLEZIONI ─── */
 
 export const CMS_Progetti = {
   name: '◆ CMS · Progetti',
@@ -78,7 +78,7 @@ Ruota interattiva: click su dot = selezione area. Toggle visibilità, slug URL.
   },
 };
 
-/* ─── EDITOR ─── */
+/* ─── CMS EDITOR ─── */
 
 export const CMS_EditorSplit = {
   name: '⇔ CMS · Editor split view',

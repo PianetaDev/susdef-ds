@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Susdef · Fondazione per lo Sviluppo Sostenibile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:wght@300;400;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:   #013E39;
+  --brand2:  #025248;
+  --accent:  #D8EC28;
+  --text:    #1a1a1a;
+  --muted:   #6e7176;
+  --border:  #e3e4e7;
+  --hover:   #f4f4f5;
+  --surface: #fafafa;
+  --font:    'IBM Plex Sans', system-ui, sans-serif;
+  --serif:   'IBM Plex Serif', Georgia, serif;
+  --mono:    'IBM Plex Mono', monospace;
+  /* area colors */
+  --c1: #4A8FD4; /* Energia e Clima */
+  --c2: #52B5A0; /* Economia Circolare */
+  --c3: #E8924A; /* Mobilità */
+  --c4: #7BC67A; /* Green City */
+  --c5: #C8D84A; /* Agroecologia */
+  --c6: #9B8ED4; /* Stati Generali */
+  --c7: #E85A8A; /* Ecoinnovazione */
+  --c8: #E85050; /* Corsi di Formazione */
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); color: var(--text); background: #fff; overflow-x: hidden; }
+
+/* ─── HEADER ─── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--brand); height: 64px;
+  display: flex; align-items: center; padding: 0 48px;
+  gap: 40px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0;
+}
+.logo-mark {
+  width: 34px; height: 34px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 18px; height: 18px; color: var(--brand); }
+.logo-text { font-size: 13px; font-weight: 700; color: #fff; letter-spacing: -.01em; line-height: 1.2; }
+.logo-sub { font-size: 10px; font-weight: 400; color: rgba(255,255,255,.55); letter-spacing: .03em; text-transform: uppercase; }
+
+nav { display: flex; align-items: center; gap: 4px; flex: 1; }
+nav a {
+  font-size: 13px; font-weight: 500; color: rgba(255,255,255,.75);
+  text-decoration: none; padding: 6px 12px; border-radius: 6px;
+  transition: all .15s;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+nav a.active { color: #fff; }
+
+.header-cta {
+  font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--accent); color: var(--brand);
+  padding: 8px 18px; border-radius: 6px; text-decoration: none;
+  transition: opacity .15s;
+}
+.header-cta:hover { opacity: .9; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; background: var(--brand);
+  display: flex; align-items: center;
+  padding: 64px 0 0;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(1,82,74,.6) 0%, transparent 60%),
+              radial-gradient(ellipse 40% 60% at 20% 80%, rgba(216,236,40,.04) 0%, transparent 50%);
+}
+.hero-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 48px;
+  display: grid; grid-template-columns: 1fr 560px; gap: 80px;
+  align-items: center; width: 100%; position: relative; z-index: 1;
+}
+
+.hero-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+}
+.hero-title {
+  font-family: var(--serif); font-size: clamp(40px, 4.5vw, 58px); font-weight: 300;
+  color: #fff; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 28px;
+}
+.hero-title strong { font-weight: 600; }
+.hero-desc {
+  font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.65); max-width: 480px;
+  margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  font-size: 13px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  background: var(--accent); color: var(--brand);
+  padding: 13px 28px; border-radius: 7px; text-decoration: none;
+  transition: all .2s;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(216,236,40,.25); }
+.btn-outline {
+  font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  color: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.25);
+  padding: 13px 28px; border-radius: 7px; text-decoration: none;
+  transition: all .2s;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,.5); color: #fff; }
+
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.stat-val {
+  font-family: var(--serif); font-size: 32px; font-weight: 600; color: var(--accent);
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: rgba(255,255,255,.5); line-height: 1.4; }
+
+/* ─── GALASSIA CANVAS ─── */
+.galassia-wrap {
+  position: relative; width: 560px; height: 560px;
+}
+#galassia-canvas { width: 100%; height: 100%; }
+
+/* Tooltip */
+.g-tooltip {
+  position: absolute; pointer-events: none;
+  background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+  border-radius: 10px; padding: 12px 16px; min-width: 180px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.18);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .18s, transform .18s;
+  z-index: 10;
+}
+.g-tooltip.visible { opacity: 1; transform: translateY(0); }
+.g-tooltip-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  display: inline-block; margin-right: 7px; vertical-align: middle;
+}
+.g-tooltip-name { font-size: 13px; font-weight: 600; color: var(--text); display: inline; }
+.g-tooltip-count { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+.g-tooltip-link {
+  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--brand); margin-top: 8px; display: block;
+}
+
+/* ─── SECTION commons ─── */
+section { padding: 100px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+.sec-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 12px;
+}
+.sec-title {
+  font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 300;
+  color: var(--text); line-height: 1.2; letter-spacing: -.02em; margin-bottom: 16px;
+}
+.sec-desc { font-size: 16px; color: var(--muted); line-height: 1.6; max-width: 560px; }
+
+/* ─── AREE TEMATICHE SECTION ─── */
+.aree-section { background: var(--surface); }
+.aree-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 48px;
+}
+.aree-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+}
+.area-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px; cursor: pointer; transition: all .2s; position: relative; overflow: hidden;
+}
+.area-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  border-radius: 12px 12px 0 0;
+}
+.area-card:nth-child(1)::before { background: var(--c1); }
+.area-card:nth-child(2)::before { background: var(--c2); }
+.area-card:nth-child(3)::before { background: var(--c3); }
+.area-card:nth-child(4)::before { background: var(--c4); }
+.area-card:nth-child(5)::before { background: var(--c5); }
+.area-card:nth-child(6)::before { background: var(--c6); }
+.area-card:nth-child(7)::before { background: var(--c7); }
+.area-card:nth-child(8)::before { background: var(--c8); }
+.area-card:hover { border-color: transparent; box-shadow: 0 4px 24px rgba(0,0,0,.1); transform: translateY(-2px); }
+.area-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  margin-bottom: 14px; opacity: .85;
+}
+.area-card:nth-child(1) .area-dot { background: var(--c1); }
+.area-card:nth-child(2) .area-dot { background: var(--c2); }
+.area-card:nth-child(3) .area-dot { background: var(--c3); }
+.area-card:nth-child(4) .area-dot { background: var(--c4); }
+.area-card:nth-child(5) .area-dot { background: var(--c5); }
+.area-card:nth-child(6) .area-dot { background: var(--c6); }
+.area-card:nth-child(7) .area-dot { background: var(--c7); }
+.area-card:nth-child(8) .area-dot { background: var(--c8); }
+.area-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.area-count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+/* ─── HUB SECTION ─── */
+.hub-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 40px;
+}
+.hub-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+.hub-tab {
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  padding: 10px 16px; cursor: pointer; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; transition: all .15s;
+}
+.hub-tab.active { color: var(--brand); font-weight: 600; border-color: var(--brand); }
+.hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+
+.article-card { cursor: pointer; }
+.article-img {
+  width: 100%; aspect-ratio: 16/9; background: var(--surface);
+  border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+  position: relative;
+}
+.article-img-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.article-tag {
+  position: absolute; top: 12px; left: 12px;
+  font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .06em;
+  padding: 4px 10px; border-radius: 4px; color: #fff;
+  text-transform: uppercase;
+}
+.article-meta {
+  font-size: 12px; color: var(--muted); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.article-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+.article-title {
+  font-family: var(--serif); font-size: 18px; font-weight: 400;
+  color: var(--text); line-height: 1.4; margin-bottom: 10px;
+  transition: color .15s;
+}
+.article-card:hover .article-title { color: var(--brand); }
+.article-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+/* ─── PROGETTI SECTION ─── */
+.progetti-section { background: var(--brand); }
+.progetti-section .sec-label { color: rgba(255,255,255,.4); }
+.progetti-section .sec-title { color: #fff; }
+.progetti-section .sec-desc { color: rgba(255,255,255,.55); }
+.progetti-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+.btn-light {
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.75);
+  border: 1px solid rgba(255,255,255,.2); padding: 8px 18px; border-radius: 6px;
+  text-decoration: none; transition: all .15s;
+}
+.btn-light:hover { color: #fff; border-color: rgba(255,255,255,.5); }
+.progetti-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+.progetto-featured {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px; padding: 32px; position: relative; overflow: hidden;
+  grid-row: span 2;
+}
+.progetto-featured::after {
+  content: '★ FLAGSHIP';
+  position: absolute; top: 20px; right: 20px;
+  font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .1em;
+  background: var(--accent); color: var(--brand); padding: 3px 8px; border-radius: 4px;
+}
+.progetto-card {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px; padding: 24px; cursor: pointer;
+  transition: all .2s;
+}
+.progetto-card:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.2); }
+.prog-areas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.prog-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.prog-title {
+  font-family: var(--serif); font-size: 22px; font-weight: 400; color: #fff;
+  line-height: 1.3; margin-bottom: 10px;
+}
+.prog-title-sm {
+  font-size: 15px; font-weight: 600; color: #fff; line-height: 1.3; margin-bottom: 8px;
+}
+.prog-desc { font-size: 14px; color: rgba(255,255,255,.55); line-height: 1.6; margin-bottom: 20px; }
+.prog-meta { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); }
+.prog-link {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); text-decoration: none; margin-top: 20px; display: inline-block;
+}
+
+/* ─── NUMERI ─── */
+.numeri-section { background: var(--surface); }
+.numeri-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-radius: 14px; overflow: hidden; }
+.numero-item { background: #fff; padding: 40px 32px; }
+.numero-val {
+  font-family: var(--serif); font-size: 52px; font-weight: 300;
+  color: var(--brand); line-height: 1; margin-bottom: 8px;
+}
+.numero-label { font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+/* ─── EVENTI ─── */
+.eventi-list { display: flex; flex-direction: column; gap: 0; margin-top: 48px; }
+.evento-row {
+  display: grid; grid-template-columns: 80px 1fr auto;
+  gap: 24px; align-items: center;
+  padding: 20px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .1s;
+}
+.evento-row:hover { background: var(--hover); margin: 0 -16px; padding: 20px 16px; border-radius: 8px; }
+.evento-date-box {
+  text-align: center; background: var(--surface); border-radius: 10px;
+  padding: 10px; border: 1px solid var(--border);
+}
+.evento-day { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--brand); line-height: 1; }
+.evento-month { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.evento-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.evento-meta { font-size: 13px; color: var(--muted); }
+.evento-badge {
+  font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .05em;
+  padding: 4px 10px; border-radius: 4px; white-space: nowrap;
+  text-transform: uppercase;
+}
+.badge-online { background: #e8f5e9; color: #2e7d32; }
+.badge-presence { background: #e3f2fd; color: #1565c0; }
+.badge-hybrid { background: #f3e5f5; color: #6a1b9a; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--brand); padding: 80px 0 40px;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+.footer-brand .logo-text { color: #fff; }
+.footer-brand .logo-sub { color: rgba(255,255,255,.4); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.7; margin-top: 16px; max-width: 260px; }
+.footer-col-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 14px; color: rgba(255,255,255,.6); text-decoration: none; transition: color .15s; }
+.footer-col ul a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,.35); }
+.footer-social { display: flex; gap: 16px; }
+.social-link { width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; transition: background .15s; }
+.social-link:hover { background: rgba(255,255,255,.15); }
+.social-link svg { width: 14px; height: 14px; color: rgba(255,255,255,.6); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/>
+        <path d="M12 6v6l4 2"/>
+        <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text">Susdef</div>
+      <div class="logo-sub">Sviluppo Sostenibile</div>
+    </div>
+  </a>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Hub</a>
+    <a href="#">Aree Tematiche</a>
+    <a href="#">Progetti</a>
+    <a href="#">Documenti</a>
+    <a href="#">La Fondazione</a>
+  </nav>
+  <a href="#" class="header-cta">Come Aderire</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-label">Fondazione per lo Sviluppo Sostenibile</div>
+      <h1 class="hero-title">
+        Costruiamo un'<strong>Italia</strong><br>
+        più sostenibile,<br>
+        insieme
+      </h1>
+      <p class="hero-desc">
+        Ricerca, formazione e dialogo con le istituzioni per accelerare la transizione ecologica.
+        Oltre 30 anni di impegno per la sostenibilità ambientale ed economica.
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Scopri i Progetti</a>
+        <a href="#" class="btn-outline">Leggi l'Hub</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val">385</div>
+          <div class="stat-label">Progetti<br>attivi e conclusi</div>
+        </div>
+        <div>
+          <div class="stat-val">326</div>
+          <div class="stat-label">Documenti<br>di ricerca</div>
+        </div>
+        <div>
+          <div class="stat-val">214</div>
+          <div class="stat-label">Organizzazioni<br>socie</div>
+        </div>
+        <div>
+          <div class="stat-val">8</div>
+          <div class="stat-label">Aree<br>tematiche</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALASSIA -->
+    <div class="galassia-wrap" id="galassia-wrap">
+      <svg id="galassia-canvas" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Radial gradients for 3D sphere effect -->
+          <radialGradient id="sg1" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#7BB8E8"/>
+            <stop offset="100%" stop-color="#2A6FA8"/>
+          </radialGradient>
+          <radialGradient id="sg2" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#80CEC0"/>
+            <stop offset="100%" stop-color="#2E8A78"/>
+          </radialGradient>
+          <radialGradient id="sg3" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#F0B482"/>
+            <stop offset="100%" stop-color="#C06820"/>
+          </radialGradient>
+          <radialGradient id="sg4" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#A4D9A3"/>
+            <stop offset="100%" stop-color="#4A9E48"/>
+          </radialGradient>
+          <radialGradient id="sg5" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#DDE87A"/>
+            <stop offset="100%" stop-color="#96A820"/>
+          </radialGradient>
+          <radialGradient id="sg6" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#BCB4E4"/>
+            <stop offset="100%" stop-color="#6A5EA4"/>
+          </radialGradient>
+          <radialGradient id="sg7" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#F08AB2"/>
+            <stop offset="100%" stop-color="#B82060"/>
+          </radialGradient>
+          <radialGradient id="sg8" cx="35%" cy="30%" r="65%">
+            <stop offset="0%" stop-color="#F08080"/>
+            <stop offset="100%" stop-color="#C02020"/>
+          </radialGradient>
+          <!-- Orbit ring gradient -->
+          <radialGradient id="orbit-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stop-color="rgba(255,255,255,0)" />
+            <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+          </radialGradient>
+          <!-- Central sphere gradient -->
+          <radialGradient id="center-grad" cx="38%" cy="32%" r="62%">
+            <stop offset="0%" stop-color="#3A6E69"/>
+            <stop offset="60%" stop-color="#013E39"/>
+            <stop offset="100%" stop-color="#011E1C"/>
+          </radialGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="shadow">
+            <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.4"/>
+          </filter>
+        </defs>
+
+        <!-- Orbit rings -->
+        <ellipse class="orbit-ring" cx="280" cy="280" rx="170" ry="170" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <ellipse class="orbit-ring" cx="280" cy="280" rx="120" ry="120" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        <ellipse class="orbit-ring" cx="280" cy="280" rx="220" ry="220" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+
+        <!-- Area dots — positioned on orbit, animated with GSAP -->
+        <!-- Each dot: data-area, data-color, data-name, data-count -->
+        <g class="planet" data-area="1" data-color="#4A8FD4" data-name="Energia e Clima" data-count="48 progetti · 92 doc">
+          <circle class="planet-shadow" cx="280" cy="110" r="22" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="280" cy="110" r="22" fill="url(#sg1)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="274" cy="104" r="7" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="2" data-color="#52B5A0" data-name="Economia Circolare" data-count="35 progetti · 74 doc">
+          <circle class="planet-shadow" cx="420" cy="160" r="18" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="420" cy="160" r="18" fill="url(#sg2)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="414" cy="155" r="6" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="3" data-color="#E8924A" data-name="Mobilità Sostenibile" data-count="28 progetti · 61 doc">
+          <circle class="planet-shadow" cx="450" cy="300" r="20" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="450" cy="300" r="20" fill="url(#sg3)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="444" cy="294" r="6" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="4" data-color="#7BC67A" data-name="Green City" data-count="42 progetti · 85 doc">
+          <circle class="planet-shadow" cx="390" cy="430" r="16" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="390" cy="430" r="16" fill="url(#sg4)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="385" cy="425" r="5" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="5" data-color="#C8D84A" data-name="Agroecologia" data-count="31 progetti · 58 doc">
+          <circle class="planet-shadow" cx="230" cy="460" r="17" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="230" cy="460" r="17" fill="url(#sg5)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="225" cy="455" r="5" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="6" data-color="#9B8ED4" data-name="Stati Generali" data-count="22 progetti · 40 doc">
+          <circle class="planet-shadow" cx="130" cy="390" r="19" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="130" cy="390" r="19" fill="url(#sg6)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="124" cy="384" r="6" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="7" data-color="#E85A8A" data-name="Ecoinnovazione" data-count="38 progetti · 68 doc">
+          <circle class="planet-shadow" cx="110" cy="200" r="15" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="110" cy="200" r="15" fill="url(#sg7)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="105" cy="195" r="5" fill="rgba(255,255,255,0.3)"/>
+        </g>
+        <g class="planet" data-area="8" data-color="#E85050" data-name="Corsi di Formazione" data-count="15 corsi · 26 doc">
+          <circle class="planet-shadow" cx="180" cy="130" r="14" fill="rgba(0,0,0,0.3)" transform="translate(4,8)"/>
+          <circle class="planet-sphere" cx="180" cy="130" r="14" fill="url(#sg8)" filter="url(#glow)"/>
+          <circle class="planet-shine" cx="175" cy="125" r="4" fill="rgba(255,255,255,0.3)"/>
+        </g>
+
+        <!-- Central sphere -->
+        <circle cx="280" cy="280" r="52" fill="rgba(0,0,0,0.35)" transform="translate(8,12)"/>
+        <circle cx="280" cy="280" r="52" fill="url(#center-grad)" filter="url(#shadow)"/>
+        <circle cx="264" cy="265" r="16" fill="rgba(255,255,255,0.08)"/>
+        <!-- Susdef logo mark in center -->
+        <text x="280" y="275" font-family="IBM Plex Sans,sans-serif" font-size="10" font-weight="700" fill="rgba(255,255,255,0.5)" text-anchor="middle" letter-spacing="1">SUSDEF</text>
+        <text x="280" y="292" font-family="IBM Plex Sans,sans-serif" font-size="7" fill="rgba(255,255,255,0.3)" text-anchor="middle" letter-spacing=".5">FONDAZIONE</text>
+
+        <!-- Connecting lines (subtle) -->
+        <g id="connect-lines" opacity="0.12"></g>
+      </svg>
+
+      <!-- Tooltip overlay -->
+      <div class="g-tooltip" id="g-tooltip">
+        <div>
+          <span class="g-tooltip-dot" id="g-tip-dot"></span>
+          <span class="g-tooltip-name" id="g-tip-name"></span>
+        </div>
+        <div class="g-tooltip-count" id="g-tip-count"></div>
+        <a href="#" class="g-tooltip-link">Esplora l'area →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREE TEMATICHE -->
+<section class="aree-section">
+  <div class="container">
+    <div class="aree-header">
+      <div>
+        <div class="sec-label">8 Settori</div>
+        <h2 class="sec-title">Aree Tematiche</h2>
+        <p class="sec-desc">Dalla transizione energetica alla mobilità sostenibile, esploriamo tutti i fronti della sostenibilità.</p>
+      </div>
+      <a href="#" class="btn-primary" style="align-self:flex-end">Vedi tutte</a>
+    </div>
+    <div class="aree-grid">
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Energia e Clima</div>
+        <div class="area-count">48 progetti · 92 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Economia Circolare</div>
+        <div class="area-count">35 progetti · 74 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Mobilità Sostenibile</div>
+        <div class="area-count">28 progetti · 61 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Green City</div>
+        <div class="area-count">42 progetti · 85 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Agroecologia</div>
+        <div class="area-count">31 progetti · 58 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Stati Generali</div>
+        <div class="area-count">22 progetti · 40 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Ecoinnovazione</div>
+        <div class="area-count">38 progetti · 68 documenti</div>
+      </div>
+      <div class="area-card">
+        <div class="area-dot"></div>
+        <div class="area-name">Corsi di Formazione</div>
+        <div class="area-count">15 corsi · 26 documenti</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB -->
+<section>
+  <div class="container">
+    <div class="hub-header">
+      <div>
+        <div class="sec-label">Hub di Conoscenza</div>
+        <h2 class="sec-title">Ultime dal Hub</h2>
+      </div>
+      <a href="#" style="font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;">Tutti gli articoli →</a>
+    </div>
+    <div class="hub-tabs">
+      <div class="hub-tab active">Articoli</div>
+      <div class="hub-tab">Video</div>
+      <div class="hub-tab">Documenti</div>
+      <div class="hub-tab">Gallery</div>
+      <div class="hub-tab">Tutti</div>
+    </div>
+    <div class="hub-grid">
+      <div class="article-card">
+        <div class="article-img" style="background:linear-gradient(135deg,#e8f4f8,#c8e8f8)">
+          <div class="article-img-inner">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4A8FD4" stroke-width="1.5" opacity="0.4"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="article-tag" style="background:#4A8FD4">Energia e Clima</div>
+        </div>
+        <div class="article-meta">
+          <span>14 Mar 2026</span>
+          <span class="article-dot"></span>
+          <span>Giulia Rossi</span>
+          <span class="article-dot"></span>
+          <span>5 min</span>
+        </div>
+        <h3 class="article-title">Il Piano Nazionale Integrato Energia e Clima: dove siamo e dove dobbiamo andare</h3>
+        <p class="article-desc">Un'analisi dell'aggiornamento del PNIEC e delle misure necessarie per raggiungere gli obiettivi climatici al 2030.</p>
+      </div>
+      <div class="article-card">
+        <div class="article-img" style="background:linear-gradient(135deg,#e8f8f4,#c8f0e8)">
+          <div class="article-img-inner">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#52B5A0" stroke-width="1.5" opacity="0.4"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="article-tag" style="background:#52B5A0">Economia Circolare</div>
+        </div>
+        <div class="article-meta">
+          <span>10 Mar 2026</span>
+          <span class="article-dot"></span>
+          <span>Andrea Bianchi</span>
+          <span class="article-dot"></span>
+          <span>7 min</span>
+        </div>
+        <h3 class="article-title">Economia circolare nel settore manifatturiero: casi di eccellenza italiana</h3>
+        <p class="article-desc">Sei imprese italiane che hanno trasformato i processi produttivi con principi di simbiosi industriale e zero waste.</p>
+      </div>
+      <div class="article-card">
+        <div class="article-img" style="background:linear-gradient(135deg,#f4f0fc,#e4d8f8)">
+          <div class="article-img-inner">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9B8ED4" stroke-width="1.5" opacity="0.4"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="article-tag" style="background:#9B8ED4">Stati Generali</div>
+        </div>
+        <div class="article-meta">
+          <span>6 Mar 2026</span>
+          <span class="article-dot"></span>
+          <span>Marco Verdi</span>
+          <span class="article-dot"></span>
+          <span>4 min</span>
+        </div>
+        <h3 class="article-title">Stati Generali della Green Economy 2026: verso un'agenda per la transizione giusta</h3>
+        <p class="article-desc">I temi centrali della prossima edizione: lavoro verde, finanza sostenibile e governance multilivello per le città.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGETTI -->
+<section class="progetti-section">
+  <div class="container">
+    <div class="progetti-header">
+      <div>
+        <div class="sec-label">In primo piano</div>
+        <h2 class="sec-title">Progetti Attivi</h2>
+        <p class="sec-desc">Dalla ricerca all'azione: i programmi di punta per l'Italia sostenibile.</p>
+      </div>
+      <a href="#" class="btn-light">Tutti i progetti →</a>
+    </div>
+    <div class="progetti-grid">
+      <!-- Featured flagship -->
+      <div class="progetto-featured">
+        <div class="prog-areas">
+          <div class="prog-dot" style="background:#4A8FD4"></div>
+          <div class="prog-dot" style="background:#52B5A0"></div>
+          <div class="prog-dot" style="background:#E8924A"></div>
+          <div class="prog-dot" style="background:#7BC67A"></div>
+        </div>
+        <h3 class="prog-title">Italy for Climate</h3>
+        <p class="prog-desc">Il principale programma di Susdef per misurare e accelerare la decarbonizzazione dell'economia italiana. Edizione 2025 in corso.</p>
+        <div class="prog-meta">Edizione 2025 · Attivo · 4 aree tematiche</div>
+        <a href="#" class="prog-link">Esplora il progetto →</a>
+      </div>
+      <!-- Others -->
+      <div class="progetto-card">
+        <div class="prog-areas">
+          <div class="prog-dot" style="background:#7BC67A"></div>
+          <div class="prog-dot" style="background:#E8924A"></div>
+        </div>
+        <div class="prog-title-sm">EcoCity Milano</div>
+        <p class="prog-desc" style="font-size:13px;margin-bottom:12px">Piano integrato per la mobilità green e le infrastrutture verdi nel comune di Milano.</p>
+        <div class="prog-meta">2024–2026 · Attivo</div>
+      </div>
+      <div class="progetto-card">
+        <div class="prog-areas">
+          <div class="prog-dot" style="background:#9B8ED4"></div>
+        </div>
+        <div class="prog-title-sm">Stati Generali della Green Economy 2026</div>
+        <p class="prog-desc" style="font-size:13px;margin-bottom:12px">XII edizione del forum nazionale sull'economia sostenibile. Rimini, novembre 2026.</p>
+        <div class="prog-meta">2026 · Attivo · Flagship</div>
+      </div>
+      <div class="progetto-card">
+        <div class="prog-areas">
+          <div class="prog-dot" style="background:#52B5A0"></div>
+        </div>
+        <div class="prog-title-sm">LIFE BEEodrop</div>
+        <p class="prog-desc" style="font-size:13px;margin-bottom:12px">Progetto europeo per il ripristino degli habitat pollinatori nelle aree urbane e periurbane.</p>
+        <div class="prog-meta">2023–2026 · Attivo · EU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMERI -->
+<section class="numeri-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <div class="sec-label" style="text-align:center">Susdef in numeri</div>
+      <h2 class="sec-title" style="text-align:center;max-width:none">30 anni di impegno per la sostenibilità</h2>
+    </div>
+    <div class="numeri-grid">
+      <div class="numero-item">
+        <div class="numero-val">385</div>
+        <div class="numero-label">Progetti realizzati<br>dal 1993 ad oggi</div>
+      </div>
+      <div class="numero-item">
+        <div class="numero-val">326</div>
+        <div class="numero-label">Pubblicazioni e<br>rapporti di ricerca</div>
+      </div>
+      <div class="numero-item">
+        <div class="numero-val">214</div>
+        <div class="numero-label">Organizzazioni socie<br>in tutta Italia</div>
+      </div>
+      <div class="numero-item">
+        <div class="numero-val">33+</div>
+        <div class="numero-label">Anni di attività<br>per la transizione verde</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTI -->
+<section>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0">
+      <div>
+        <div class="sec-label">In calendario</div>
+        <h2 class="sec-title">Prossimi Eventi</h2>
+      </div>
+      <a href="#" style="font-size:14px;font-weight:600;color:var(--brand);text-decoration:none;">Tutti gli eventi →</a>
+    </div>
+    <div class="eventi-list">
+      <div class="evento-row">
+        <div class="evento-date-box">
+          <div class="evento-day">04</div>
+          <div class="evento-month">Apr</div>
+        </div>
+        <div>
+          <div class="evento-title">Webinar: Neutralità climatica delle imprese — obblighi e opportunità</div>
+          <div class="evento-meta">14:30 · Online · Energia e Clima</div>
+        </div>
+        <div class="evento-badge badge-online">Online</div>
+      </div>
+      <div class="evento-row">
+        <div class="evento-date-box">
+          <div class="evento-day">18</div>
+          <div class="evento-month">Apr</div>
+        </div>
+        <div>
+          <div class="evento-title">Forum Economia Circolare: dalla teoria alla pratica industriale</div>
+          <div class="evento-meta">09:00 – 18:00 · Roma, CNR · Economia Circolare</div>
+        </div>
+        <div class="evento-badge badge-presence">In presenza</div>
+      </div>
+      <div class="evento-row">
+        <div class="evento-date-box">
+          <div class="evento-day">07</div>
+          <div class="evento-month">Mag</div>
+        </div>
+        <div>
+          <div class="evento-title">Italy for Climate 2025 — Presentazione del Rapporto annuale</div>
+          <div class="evento-meta">10:00 · Milano, Palazzo delle Stelline · 4 aree tematiche</div>
+        </div>
+        <div class="evento-badge badge-hybrid">Ibrido</div>
+      </div>
+      <div class="evento-row">
+        <div class="evento-date-box">
+          <div class="evento-day">22</div>
+          <div class="evento-month">Mag</div>
+        </div>
+        <div>
+          <div class="evento-title">Corso: Pianificazione territoriale e transizione ecologica</div>
+          <div class="evento-meta">09:00 – 17:00 · Online · Corsi di Formazione</div>
+        </div>
+        <div class="evento-badge badge-online">Online</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <div>
+            <div class="logo-text">Susdef</div>
+            <div class="logo-sub">Sviluppo Sostenibile</div>
+          </div>
+        </div>
+        <p class="footer-tagline">Fondazione per lo Sviluppo Sostenibile — ricerca, formazione e dialogo istituzionale per l'Italia verde.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Esplora</div>
+        <ul>
+          <li><a href="#">Hub</a></li>
+          <li><a href="#">Progetti</a></li>
+          <li><a href="#">Documenti</a></li>
+          <li><a href="#">Aree Tematiche</a></li>
+          <li><a href="#">Eventi</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Fondazione</div>
+        <ul>
+          <li><a href="#">Chi siamo</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#">Come aderire</a></li>
+          <li><a href="#">Soci</a></li>
+          <li><a href="#">Contatti</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Legale</div>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">Statuto</a></li>
+          <li><a href="#">Bilancio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Fondazione per lo Sviluppo Sostenibile · P.IVA 12345678901</div>
+      <div class="footer-social">
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+        </a>
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" class="social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.96C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.4 19.54C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── GALASSIA ANIMATION ─────────────────────────────────────
+(function() {
+  const planets = document.querySelectorAll('.planet');
+  const cx = 280, cy = 280;
+  const tooltip = document.getElementById('g-tooltip');
+  const tipDot  = document.getElementById('g-tip-dot');
+  const tipName = document.getElementById('g-tip-name');
+  const tipCount= document.getElementById('g-tip-count');
+  const wrap    = document.getElementById('galassia-wrap');
+
+  // Store initial angle for each planet
+  const planetData = Array.from(planets).map((p, i) => {
+    const sphere = p.querySelector('.planet-sphere');
+    const r  = parseFloat(sphere.getAttribute('r'));
+    const px = parseFloat(sphere.getAttribute('cx'));
+    const py = parseFloat(sphere.getAttribute('cy'));
+    const dx = px - cx;
+    const dy = py - cy;
+    const radius = Math.sqrt(dx*dx + dy*dy);
+    const angle  = Math.atan2(dy, dx); // radians
+    return { el: p, sphere, shine: p.querySelector('.planet-shine'), shadow: p.querySelector('.planet-shadow'),
+             radius, angle, r, baseR: r,
+             color: p.dataset.color, name: p.dataset.name, count: p.dataset.count };
+  });
+
+  // Speed slightly different per planet for organic feel
+  const speeds = [0.18, 0.14, 0.22, 0.11, 0.19, 0.15, 0.20, 0.13]; // deg/frame (varied)
+  let hoveredIdx = -1;
+  let animFrame;
+
+  function radToDeg(r) { return r * 180 / Math.PI; }
+  function degToRad(d) { return d * Math.PI / 180; }
+
+  // Init GSAP timeline for ambient pulse
+  if (window.gsap) {
+    // Pulsing glow on center sphere
+    gsap.to('#galassia-canvas circle:nth-last-child(3)', {
+      attr: { r: 55 }, duration: 3, yoyo: true, repeat: -1, ease: 'sine.inOut'
+    });
+    // Subtle orbit ring rotation
+    gsap.to('.orbit-ring', {
+      rotation: 360, transformOrigin: '280px 280px',
+      duration: 120, repeat: -1, ease: 'none'
+    });
+    gsap.to('.orbit-ring:nth-child(2)', {
+      rotation: -360, transformOrigin: '280px 280px',
+      duration: 80, repeat: -1, ease: 'none'
+    });
+  }
+
+  function animate() {
+    planetData.forEach((pd, i) => {
+      if (i === hoveredIdx) return; // skip hovered planet (frozen)
+      pd.angle += degToRad(speeds[i] * 0.4); // slow, graceful orbit
+      const nx = cx + pd.radius * Math.cos(pd.angle);
+      const ny = cy + pd.radius * Math.sin(pd.angle);
+
+      // Move sphere, shadow, and shine together
+      pd.sphere.setAttribute('cx', nx);
+      pd.sphere.setAttribute('cy', ny);
+      pd.shadow.setAttribute('cx', nx);
+      pd.shadow.setAttribute('cy', ny);
+      const shineOffX = nx - pd.r * 0.27;
+      const shineOffY = ny - pd.r * 0.27;
+      pd.shine.setAttribute('cx', shineOffX);
+      pd.shine.setAttribute('cy', shineOffY);
+
+      // Z-depth: scale slightly based on y position (simulate 3D depth)
+      const depth = 0.85 + 0.15 * ((ny - (cy - pd.radius)) / (2 * pd.radius));
+      const s = depth.toFixed(3);
+      pd.sphere.setAttribute('r', (pd.r * depth).toFixed(1));
+      pd.shadow.setAttribute('r', (pd.r * depth * 0.9).toFixed(1));
+      pd.shine.setAttribute('r', (pd.r * depth * 0.32).toFixed(1));
+    });
+
+    animFrame = requestAnimationFrame(animate);
+  }
+  animate();
+
+  // ── Hover interactions ──
+  planets.forEach((p, i) => {
+    p.style.cursor = 'pointer';
+
+    p.addEventListener('mouseenter', (e) => {
+      hoveredIdx = i;
+      const pd = planetData[i];
+
+      // Expand sphere (3D pop-out effect)
+      if (window.gsap) {
+        gsap.to(pd.sphere, { attr: { r: pd.baseR * 1.55 }, duration: .25, ease: 'back.out(1.5)' });
+        gsap.to(pd.shadow, { attr: { r: pd.baseR * 1.35 }, duration: .25 });
+        gsap.to(pd.shine,  { attr: { r: pd.baseR * 0.5 },  duration: .25 });
+        gsap.to(p, { opacity: 1, duration: .15 });
+      } else {
+        pd.sphere.setAttribute('r', pd.baseR * 1.5);
+      }
+
+      // Update + show tooltip
+      const svgRect = wrap.getBoundingClientRect();
+      const sx = parseFloat(pd.sphere.getAttribute('cx'));
+      const sy = parseFloat(pd.sphere.getAttribute('cy'));
+      const svgW = 560; const svgH = 560;
+      const scaleX = svgRect.width / svgW;
+      const scaleY = svgRect.height / svgH;
+      const tipX = sx * scaleX + 16;
+      const tipY = sy * scaleY - 80;
+
+      tipDot.style.background = pd.color;
+      tipName.textContent = pd.name;
+      tipCount.textContent = pd.count;
+      tooltip.style.left = Math.min(tipX, svgRect.width - 210) + 'px';
+      tooltip.style.top  = Math.max(tipY, 8) + 'px';
+      tooltip.classList.add('visible');
+    });
+
+    p.addEventListener('mouseleave', () => {
+      hoveredIdx = -1;
+      const pd = planetData[i];
+      if (window.gsap) {
+        gsap.to(pd.sphere, { attr: { r: pd.baseR }, duration: .3, ease: 'elastic.out(1, .5)' });
+        gsap.to(pd.shadow, { attr: { r: pd.baseR * 0.9 }, duration: .3 });
+        gsap.to(pd.shine,  { attr: { r: pd.baseR * 0.32 }, duration: .3 });
+      } else {
+        pd.sphere.setAttribute('r', pd.baseR);
+      }
+      tooltip.classList.remove('visible');
+    });
+  });
+
+  // ── Intro animation ──
+  if (window.gsap) {
+    gsap.from(planets, {
+      opacity: 0, scale: 0,
+      transformOrigin: 'center center',
+      duration: .8, stagger: .1,
+      ease: 'back.out(1.7)',
+      delay: .4
+    });
+    gsap.from('#galassia-canvas > ellipse', {
+      opacity: 0, scale: .5,
+      transformOrigin: '280px 280px',
+      duration: 1.2, stagger: .15, ease: 'power2.out', delay: .2
+    });
+  }
+})();
+
+// ── Hub tabs ──
+document.querySelectorAll('.hub-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
