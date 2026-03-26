@@ -8,6 +8,12 @@ const config = {
   },
   staticDirs: ['../docs'],
   docs: { autodocs: false },
+  async viteFinal(config) {
+    if (process.env.NODE_ENV === 'production') {
+      config.base = '/susdef-ds/';
+    }
+    return config;
+  },
 };
 
 export default config;
