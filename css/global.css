@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── EPOS ERIC · Design Tokens ─── */
+:root {
+  --brand:       #013E39;
+  --accent:      #D8EC28;
+  --accent-2:    #C3C234;
+
+  --c-bg:        #F7F6F3;
+  --c-surface:   #FFFFFF;
+  --c-raised:    #F0EDE7;
+  --c-border:    #DDD9D1;
+
+  --c-ink:       #1A1A18;
+  --c-ink-2:     #6B6B67;
+  --c-ink-3:     #ADADAB;
+
+  --c-green-bg:  #E4F0EE;
+  --c-green-tx:  #013E39;
+  --c-amber-bg:  #FFF3D1;
+  --c-amber-tx:  #8A5C00;
+  --c-blue-bg:   #E0EEFA;
+  --c-blue-tx:   #0B4D8A;
+  --c-red-bg:    #FDECEA;
+  --c-red-tx:    #9B1D1D;
+  --c-purple-bg: #EEF0FE;
+  --c-purple-tx: #3B3FAD;
+
+  --font-b: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-d: 'IBM Plex Serif', serif;
+  --font-u: 'IBM Plex Mono', monospace;
+
+  --radius: 6px;
+  --sidebar-w: 232px;
+  --topbar-h: 52px;
+}
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-b);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  -webkit-font-smoothing: antialiased;
+}
