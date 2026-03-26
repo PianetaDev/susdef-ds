@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub - Susdef Fondazione</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #013E39;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a:first-child {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    header .logo-box {
+      width: 32px;
+      height: 32px;
+      background: #D8EC28;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo-text .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    header .logo-text .brand-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    nav a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    header .cta-button {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #D8EC28;
+      color: #013E39;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    header .cta-button:hover {
+      opacity: 0.9;
+    }
+
+    .hero {
+      background: #013E39;
+      color: #fff;
+      padding: 60px 48px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero .subtitle {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 32px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto 32px;
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    .search-bar input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .search-bar button {
+      background: #D8EC28;
+      color: #013E39;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 2px;
+    }
+
+    .tab-pills {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .tab-pill:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .tab-pill.active {
+      background: #D8EC28;
+      color: #013E39;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 48px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #013E39;
+      margin-bottom: 24px;
+    }
+
+    .featured-section {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .featured-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-image {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #E8924A 0%, #f7c59f 100%);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 14px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: rgba(216, 236, 40, 0.15);
+      color: #013E39;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .featured-card h3 {
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+    }
+
+    .featured-card p {
+      font-size: 14px;
+      color: #6e7176;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+      color: #6e7176;
+      margin-top: auto;
+    }
+
+    .featured-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .small-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .small-image {
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    .small-card h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e3e4e7;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      border-color: #6e7176;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    .card-content {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-content .card-tag {
+      margin-bottom: 12px;
+    }
+
+    .card-content h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .card-content .card-meta {
+      margin-top: auto;
+    }
+
+    .horizontal-card {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      border: 1px solid #e3e4e7;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: all 0.2s;
+    }
+
+    .horizontal-card:hover {
+      border-color: #6e7176;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .horizontal-image {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 12px;
+    }
+
+    .horizontal-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .horizontal-content .card-tag {
+      margin-bottom: 12px;
+    }
+
+    .horizontal-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .horizontal-content p {
+      font-size: 14px;
+      color: #6e7176;
+      margin-bottom: 16px;
+    }
+
+    .event-item {
+      border-left: 3px solid #D8EC28;
+      padding-left: 20px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .event-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+    }
+
+    .event-info p {
+      font-size: 12px;
+      color: #6e7176;
+    }
+
+    .event-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: #013E39;
+      white-space: nowrap;
+    }
+
+    footer {
+      background: #013E39;
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0;">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="5" fill="#013E39"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="brand-name">Susdef</div>
+        <div class="brand-sub">Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#" class="active">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <a href="#" class="cta-button">Cerca</a>
+  </header>
+
+  <section class="hero">
+    <h1>Hub</h1>
+    <p class="subtitle">Notizie, approfondimenti ed eventi della Fondazione</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Cerca articoli, eventi, storytelling...">
+      <button>Cerca</button>
+    </div>
+    <div class="tab-pills">
+      <button class="tab-pill active">Tutto</button>
+      <button class="tab-pill">Articoli</button>
+      <button class="tab-pill">Storytelling</button>
+      <button class="tab-pill">Eventi</button>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="section-label">In evidenza</div>
+
+    <div class="featured-section">
+      <div class="featured-card">
+        <div class="featured-image">Immagine placeholder (600×400)</div>
+        <span class="card-tag">ENERGIA E CLIMA</span>
+        <h3>Il Piano Nazionale Integrato Energia e Clima: le novità per il 2025</h3>
+        <p>Un'analisi approfondita delle principali novità introdotte dal nuovo piano nazionale per l'energia e il clima, con focus su transizione energetica e decarbonizzazione.</p>
+        <div class="card-meta">
+          <span>26 mar 2026</span>
+          <span>di Marco Rossi</span>
+        </div>
+      </div>
+      <div class="featured-right">
+        <div class="small-card">
+          <div class="small-image" style="background: linear-gradient(135deg, #4A8FD4 0%, #5b9fe6 100%);">Immagine (300×200)</div>
+          <span class="card-tag">ECONOMIA CIRCOLARE</span>
+          <h4>Transizione circolare 2026</h4>
+          <div class="card-meta">
+            <span>24 mar 2026</span>
+          </div>
+        </div>
+        <div class="small-card">
+          <div class="small-image" style="background: linear-gradient(135deg, #52B5A0 0%, #6cc4ad 100%);">Immagine (300×200)</div>
+          <span class="card-tag">MOBILITÀ SOSTENIBILE</span>
+          <h4>Nuove rotte per la mobilità urbana</h4>
+          <div class="card-meta">
+            <span>22 mar 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Alla ribalta</div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-image" style="background: linear-gradient(135deg, #7BC67A 0%, #92d294 100%);">Immagine (400×200)</div>
+        <div class="card-content">
+          <span class="card-tag">GREEN CITY</span>
+          <h4>Spazi verdi urbani: progettazione e benefici</h4>
+          <div class="card-meta">
+            <span>20 mar 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image" style="background: linear-gradient(135deg, #C8D84A 0%, #d4e15c 100%);">Immagine (400×200)</div>
+        <div class="card-content">
+          <span class="card-tag">AGROECOLOGIA</span>
+          <h4>Agricoltura rigenerativa: modelli di successo</h4>
+          <div class="card-meta">
+            <span>18 mar 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image" style="background: linear-gradient(135deg, #E85A8A 0%, #f078a8 100%);">Immagine (400×200)</div>
+        <div class="card-content">
+          <span class="card-tag">ECOINNOVAZIONE</span>
+          <h4>Tech sostenibile: startup e innovazione green</h4>
+          <div class="card-meta">
+            <span>16 mar 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Storytelling</div>
+
+    <div class="horizontal-card">
+      <div class="horizontal-image" style="background: linear-gradient(135deg, #9B8ED4 0%, #b0a3e0 100%);">Immagine (300×200)</div>
+      <div class="horizontal-content">
+        <span class="card-tag">STORYTELLING</span>
+        <h3>La visione della Fondazione: dai dati all'azione</h3>
+        <p>Come la ricerca e l'analisi del contesto italiano si trasformano in progettualità concreta per lo sviluppo sostenibile.</p>
+      </div>
+    </div>
+
+    <div class="horizontal-card">
+      <div class="horizontal-image" style="background: linear-gradient(135deg, #E85050 0%, #f07070 100%);">Immagine (300×200)</div>
+      <div class="horizontal-content">
+        <span class="card-tag">STORYTELLING</span>
+        <h3>Economia circolare in azione: casi studio territoriali</h3>
+        <p>Scopri come le best practice locali dimostrano che la circolarità non è solo teoria, ma una pratica concreta e conveniente.</p>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top: 48px;">Prossimi eventi</div>
+
+    <div class="event-item">
+      <div class="event-info">
+        <h4>Convegno Nazionale sulla Transizione Energetica</h4>
+        <p>Roma | 5 aprile 2026</p>
+      </div>
+      <span class="event-date">04/05</span>
+    </div>
+
+    <div class="event-item">
+      <div class="event-info">
+        <h4>Workshop: Metodologie di valutazione della sostenibilità</h4>
+        <p>Online | 12 aprile 2026</p>
+      </div>
+      <span class="event-date">04/12</span>
+    </div>
+
+    <div class="event-item">
+      <div class="event-info">
+        <h4>Formazione Agroecologia: Principi e applicazioni pratiche</h4>
+        <p>Bologna | 18 aprile 2026</p>
+      </div>
+      <span class="event-date">04/18</span>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.
+  </footer>
+</body>
+</html>

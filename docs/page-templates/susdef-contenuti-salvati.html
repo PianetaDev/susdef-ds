@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susdef - Contenuti salvati</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #013E39;
+      --accent: #D8EC28;
+      --text: #1a1a1a;
+      --muted: #6e7176;
+      --border: #e3e4e7;
+      --hover: #f4f4f5;
+      --surface: #fafafa;
+      --font: 'IBM Plex Sans';
+      --serif: 'IBM Plex Serif';
+      --mono: 'IBM Plex Mono';
+      --energia: #4A8FD4;
+      --circolare: #52B5A0;
+      --mobilita: #E8924A;
+      --greencity: #7BC67A;
+      --agroecologia: #C8D84A;
+      --stati: #9B8ED4;
+      --ecoinnovazione: #E85A8A;
+      --corsi: #E85050;
+    }
+
+    body {
+      font-family: var(--font), sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brand);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text div:first-child {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-text div:last-child {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:last-of-type {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .search-btn {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--brand);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .search-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Sub Header */
+    .subheader {
+      background: var(--surface);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subheader-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .subheader-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab {
+      padding: 16px 20px;
+      border-bottom: 2px solid transparent;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: var(--font);
+    }
+
+    .tab:hover {
+      color: var(--text);
+    }
+
+    .tab.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    .tab-count {
+      color: var(--border);
+      font-size: 12px;
+      margin-left: 4px;
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      display: flex;
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 48px;
+    }
+
+    .main-content {
+      flex: 1;
+    }
+
+    /* Filtri */
+    .filters-chips {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--brand);
+      background: var(--hover);
+    }
+
+    .chip.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    /* Content List */
+    .content-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .content-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .content-item:hover {
+      border-color: var(--brand);
+      background: var(--hover);
+    }
+
+    .content-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .content-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-article {
+      background: #FFB3B3;
+      color: #C00;
+    }
+
+    .icon-document {
+      background: #B3D9FF;
+      color: #003D7A;
+    }
+
+    .icon-project {
+      background: #B3FFB3;
+      color: #006B00;
+    }
+
+    .icon-area {
+      background: #FFD9B3;
+      color: #7A5200;
+    }
+
+    .content-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .content-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .content-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .content-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .content-excerpt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .content-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .area-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--energia);
+      color: #fff;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #C00;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      margin-left: 12px;
+    }
+
+    .remove-btn:hover {
+      color: #A00;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+    }
+
+    .sidebar-box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .no-collections {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .create-collection-btn {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .create-collection-btn:hover {
+      opacity: 0.9;
+    }
+
+    .suggested-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .suggested-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .suggested-item:hover {
+      border-color: var(--brand);
+      background: var(--hover);
+    }
+
+    .suggested-item-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .suggested-item-type {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand);
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo-container">
+      <div class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" fill="#013E39"/></svg>
+      </div>
+      <div class="logo-text">
+        <div>Susdef</div>
+        <div>Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <button class="search-btn">Cerca</button>
+  </header>
+
+  <!-- Sub Header -->
+  <div class="subheader">
+    <div>
+      <div class="subheader-text">I tuoi contenuti salvati</div>
+      <div class="subheader-count">14 elementi</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active">Salvati <span class="tab-count">14</span></button>
+    <button class="tab">Seguiti <span class="tab-count">8</span></button>
+    <button class="tab">Iscrizioni <span class="tab-count">3</span></button>
+  </div>
+
+  <!-- Main Container -->
+  <div class="main-wrapper">
+    <main class="main-content">
+      <!-- Filter Chips -->
+      <div class="filters-chips">
+        <button class="chip active">Tutti</button>
+        <button class="chip">Articoli (6)</button>
+        <button class="chip">Documenti (5)</button>
+        <button class="chip">Progetti (2)</button>
+        <button class="chip">Aree tematiche (1)</button>
+      </div>
+
+      <!-- Content List -->
+      <div class="content-list">
+        <!-- Articolo 1 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-article">AR</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Articolo</span>
+              <span class="content-title">La transizione energetica europea: sfide e opportunità</span>
+            </div>
+            <p class="content-excerpt">Un'analisi approfondita dei target climatici europei e delle implicazioni per il sistema energetico italiano nei prossimi anni.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #4A8FD4;">Energia & Clima</span>
+              <span>20 marzo 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Articolo 2 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-article">AR</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Articolo</span>
+              <span class="content-title">Economia circolare: dal modello teorico alla pratica aziendale</span>
+            </div>
+            <p class="content-excerpt">Come le imprese italiane possono trasformare i loro processi produttivi verso un modello di economia circolare concreta.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #52B5A0;">Economia Circolare</span>
+              <span>15 marzo 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Documento 1 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-document">DOC</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Documento</span>
+              <span class="content-title">Piano strategico sostenibilità 2024-2030</span>
+            </div>
+            <p class="content-excerpt">Documento ufficiale con gli obiettivi strategici della fondazione per il prossimo triennio con focus su impatto ambientale e innovazione.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #7BC67A;">Green City</span>
+              <span>10 marzo 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Articolo 3 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-article">AR</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Articolo</span>
+              <span class="content-title">Mobilità sostenibile nelle città italiane verso il 2030</span>
+            </div>
+            <p class="content-excerpt">Strategie e investimenti necessari per rendere le città italiane più sostenibili dal punto di vista della mobilità urbana.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #E8924A;">Mobilità</span>
+              <span>5 marzo 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Progetto 1 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-project">PRJ</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Progetto</span>
+              <span class="content-title">Lifestyle for People, Planet and Prosperity</span>
+            </div>
+            <p class="content-excerpt">Progetto europeo Horizon finanziato per analizzare le interconnessioni tra benessere, sostenibilità e trasformazione del modello di vita europeo.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #C8D84A;">Agroecologia</span>
+              <span>28 febbraio 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Documento 2 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-document">DOC</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Documento</span>
+              <span class="content-title">Rapporto annuale 2023 impatto sostenibilità</span>
+            </div>
+            <p class="content-excerpt">Rapporto completo con i dati e gli indicatori di impatto delle attività della fondazione nel corso dell'anno solare 2023.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #9B8ED4;">Stati Generali</span>
+              <span>25 febbraio 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Articolo 4 -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-article">AR</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Articolo</span>
+              <span class="content-title">Green City: le città come laboratori di sostenibilità</span>
+            </div>
+            <p class="content-excerpt">Un'esplorazione dei progetti green city più innovativi a livello europeo e come possono ispirare le iniziative italiane.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #7BC67A;">Green City</span>
+              <span>20 febbraio 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+
+        <!-- Area Tematica -->
+        <div class="content-item">
+          <input type="checkbox" class="content-checkbox">
+          <div class="content-icon icon-area">AREA</div>
+          <div class="content-main">
+            <div class="content-header">
+              <span class="content-badge">Area Tematica</span>
+              <span class="content-title">Ecoinnovazione e transizione digitale</span>
+            </div>
+            <p class="content-excerpt">Hub tematico dedicato alle innovazioni tecnologiche e ai nuovi business model per la sostenibilità ambientale e circolare.</p>
+            <div class="content-meta">
+              <span class="area-tag" style="background: #E85A8A;">Ecoinnovazione</span>
+              <span>15 febbraio 2024</span>
+            </div>
+          </div>
+          <button class="remove-btn">Rimuovi</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Collections Box -->
+      <div class="sidebar-box">
+        <h3>Raccolte</h3>
+        <p class="no-collections">Non hai ancora creato una raccolta.</p>
+        <button class="create-collection-btn">Crea raccolta</button>
+      </div>
+
+      <!-- Suggested Box -->
+      <div class="sidebar-box">
+        <h3>Suggeriti per te</h3>
+        <div class="suggested-items">
+          <a href="#" class="suggested-item">
+            <div class="suggested-item-title">Agroecologia e food security</div>
+            <div class="suggested-item-type">Articolo • 22 febbraio</div>
+          </a>
+          <a href="#" class="suggested-item">
+            <div class="suggested-item-title">European Green Deal Coordination</div>
+            <div class="suggested-item-type">Progetto • 18 febbraio</div>
+          </a>
+          <a href="#" class="suggested-item">
+            <div class="suggested-item-title">Linee guida finanza sostenibile</div>
+            <div class="suggested-item-type">Documento • 10 febbraio</div>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.</p>
+  </footer>
+</body>
+</html>

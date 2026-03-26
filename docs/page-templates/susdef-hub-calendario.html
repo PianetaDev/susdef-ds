@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario Appuntamenti - Susdef Fondazione</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #013E39;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a:first-child {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    header .logo-box {
+      width: 32px;
+      height: 32px;
+      background: #D8EC28;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo-text .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    header .logo-text .brand-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    nav a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    header .cta-button {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #D8EC28;
+      color: #013E39;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    header .cta-button:hover {
+      opacity: 0.9;
+    }
+
+    .breadcrumb {
+      background: #fafafa;
+      padding: 16px 48px;
+      border-bottom: 1px solid #e3e4e7;
+    }
+
+    .breadcrumb a,
+    .breadcrumb span {
+      font-size: 12px;
+      color: #6e7176;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: #013E39;
+    }
+
+    .breadcrumb span {
+      margin: 0 8px;
+    }
+
+    .hero {
+      background: #fafafa;
+      padding: 48px;
+      border-bottom: 1px solid #e3e4e7;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .view-tabs {
+      display: flex;
+      gap: 12px;
+    }
+
+    .view-tab {
+      background: rgba(1, 62, 57, 0.08);
+      color: #013E39;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .view-tab:hover {
+      background: rgba(1, 62, 57, 0.15);
+    }
+
+    .view-tab.active {
+      background: #013E39;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 48px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 40px;
+    }
+
+    .calendar-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .calendar-month {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .calendar-nav {
+      display: flex;
+      gap: 12px;
+    }
+
+    .calendar-nav button {
+      background: #013E39;
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .calendar-nav button:hover {
+      background: #0a2522;
+    }
+
+    .calendar {
+      border: 1px solid #e3e4e7;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #013E39;
+      color: #fff;
+    }
+
+    .calendar-weekday {
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: #e3e4e7;
+      padding: 1px;
+    }
+
+    .calendar-day {
+      background: #fff;
+      padding: 12px;
+      min-height: 100px;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .calendar-day:hover {
+      background: #fafafa;
+    }
+
+    .calendar-day.other-month {
+      background: #fafafa;
+      color: #6e7176;
+    }
+
+    .calendar-day-number {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .calendar-day.other-month .calendar-day-number {
+      color: #6e7176;
+    }
+
+    .event-badge {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-bottom: 2px;
+      margin-right: 3px;
+    }
+
+    .event-label {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 4px;
+      border-radius: 2px;
+      display: inline-block;
+      color: #fff;
+      margin-bottom: 3px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      padding: 0 16px;
+      border-left: 3px solid #D8EC28;
+      padding-left: 13px;
+    }
+
+    .upcoming-events {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .upcoming-event {
+      padding: 12px;
+      background: #fafafa;
+      border: 1px solid #e3e4e7;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .upcoming-event:hover {
+      border-color: #6e7176;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .upcoming-event-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: #013E39;
+      margin-bottom: 4px;
+    }
+
+    .upcoming-event-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .upcoming-event-type {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: #6e7176;
+    }
+
+    .upcoming-event-type .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .events-list-section {
+      margin-top: 40px;
+    }
+
+    .events-list-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 24px;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 20px;
+      border: 1px solid #e3e4e7;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+    }
+
+    .event-item:hover {
+      border-color: #6e7176;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .event-date-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .event-day {
+      font-size: 28px;
+      font-weight: 700;
+      color: #013E39;
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6e7176;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .event-details h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .event-details p {
+      font-size: 13px;
+      color: #6e7176;
+      margin-bottom: 8px;
+    }
+
+    .event-details .event-type-tag {
+      display: inline-block;
+      background: rgba(216, 236, 40, 0.15);
+      color: #013E39;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #013E39;
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0;">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="5" fill="#013E39"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="brand-name">Susdef</div>
+        <div class="brand-sub">Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#" class="active">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <a href="#" class="cta-button">Cerca</a>
+  </header>
+
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">Hub</a>
+    <span>/</span>
+    <span>Calendario</span>
+  </div>
+
+  <div class="hero">
+    <h1>Calendario appuntamenti</h1>
+    <div class="view-tabs">
+      <button class="view-tab">Lista</button>
+      <button class="view-tab active">Calendario</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="calendar-section">
+      <div class="calendar-header">
+        <div class="calendar-month">Aprile 2026</div>
+        <div class="calendar-nav">
+          <button>‹</button>
+          <button>›</button>
+        </div>
+      </div>
+
+      <div class="calendar">
+        <div class="calendar-weekdays">
+          <div class="calendar-weekday">Lun</div>
+          <div class="calendar-weekday">Mar</div>
+          <div class="calendar-weekday">Mer</div>
+          <div class="calendar-weekday">Gio</div>
+          <div class="calendar-weekday">Ven</div>
+          <div class="calendar-weekday">Sab</div>
+          <div class="calendar-weekday">Dom</div>
+        </div>
+
+        <div class="calendar-days">
+          <div class="calendar-day other-month"><div class="calendar-day-number">30</div></div>
+          <div class="calendar-day other-month"><div class="calendar-day-number">31</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">1</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">2</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">3</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">4</div></div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">5</div>
+            <div class="event-label" style="background: #4A8FD4;">Convegno</div>
+          </div>
+
+          <div class="calendar-day"><div class="calendar-day-number">6</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">7</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">8</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">9</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">10</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">11</div></div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">12</div>
+            <div class="event-label" style="background: #52B5A0;">Workshop</div>
+          </div>
+
+          <div class="calendar-day"><div class="calendar-day-number">13</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">14</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">15</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">16</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">17</div></div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">18</div>
+            <div class="event-label" style="background: #7BC67A;">Formazione</div>
+          </div>
+          <div class="calendar-day"><div class="calendar-day-number">19</div></div>
+
+          <div class="calendar-day"><div class="calendar-day-number">20</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">21</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">22</div></div>
+          <div class="calendar-day">
+            <div class="calendar-day-number">23</div>
+            <div class="event-label" style="background: #E8924A;">Seminario</div>
+          </div>
+          <div class="calendar-day"><div class="calendar-day-number">24</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">25</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">26</div></div>
+
+          <div class="calendar-day"><div class="calendar-day-number">27</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">28</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">29</div></div>
+          <div class="calendar-day"><div class="calendar-day-number">30</div></div>
+          <div class="calendar-day other-month"><div class="calendar-day-number">1</div></div>
+          <div class="calendar-day other-month"><div class="calendar-day-number">2</div></div>
+          <div class="calendar-day other-month"><div class="calendar-day-number">3</div></div>
+        </div>
+      </div>
+
+      <div class="events-list-section">
+        <div class="events-list-title">Eventi di Aprile 2026</div>
+
+        <div class="event-item">
+          <div class="event-date-box">
+            <div class="event-day">5</div>
+            <div class="event-month">apr</div>
+          </div>
+          <div class="event-details">
+            <h3>Convegno Nazionale sulla Transizione Energetica</h3>
+            <p>Roma, Palazzo dei Congressi</p>
+            <span class="event-type-tag">EVENTO PRINCIPALE</span>
+          </div>
+        </div>
+
+        <div class="event-item">
+          <div class="event-date-box">
+            <div class="event-day">12</div>
+            <div class="event-month">apr</div>
+          </div>
+          <div class="event-details">
+            <h3>Workshop: Metodologie di valutazione della sostenibilità</h3>
+            <p>Online | Piattaforma Zoom</p>
+            <span class="event-type-tag">WORKSHOP</span>
+          </div>
+        </div>
+
+        <div class="event-item">
+          <div class="event-date-box">
+            <div class="event-day">18</div>
+            <div class="event-month">apr</div>
+          </div>
+          <div class="event-details">
+            <h3>Formazione Agroecologia: Principi e applicazioni pratiche</h3>
+            <p>Bologna, Centro Studi Territoriali</p>
+            <span class="event-type-tag">FORMAZIONE</span>
+          </div>
+        </div>
+
+        <div class="event-item">
+          <div class="event-date-box">
+            <div class="event-day">23</div>
+            <div class="event-month">apr</div>
+          </div>
+          <div class="event-details">
+            <h3>Seminario: Green City e infrastrutture verdi urbane</h3>
+            <p>Milano, Spazio Eventi Fondazione</p>
+            <span class="event-type-tag">SEMINARIO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="sidebar-title">Prossimi eventi</div>
+      <div class="upcoming-events">
+        <div class="upcoming-event">
+          <div class="upcoming-event-date">5 apr</div>
+          <div class="upcoming-event-title">Convegno Nazionale sulla Transizione Energetica</div>
+          <div class="upcoming-event-type">
+            <div class="dot" style="background: #4A8FD4;"></div>
+            <span>Roma</span>
+          </div>
+        </div>
+
+        <div class="upcoming-event">
+          <div class="upcoming-event-date">12 apr</div>
+          <div class="upcoming-event-title">Workshop: Metodologie di valutazione della sostenibilità</div>
+          <div class="upcoming-event-type">
+            <div class="dot" style="background: #52B5A0;"></div>
+            <span>Online</span>
+          </div>
+        </div>
+
+        <div class="upcoming-event">
+          <div class="upcoming-event-date">18 apr</div>
+          <div class="upcoming-event-title">Formazione Agroecologia: Principi e applicazioni</div>
+          <div class="upcoming-event-type">
+            <div class="dot" style="background: #7BC67A;"></div>
+            <span>Bologna</span>
+          </div>
+        </div>
+
+        <div class="upcoming-event">
+          <div class="upcoming-event-date">23 apr</div>
+          <div class="upcoming-event-title">Seminario: Green City e infrastrutture verdi</div>
+          <div class="upcoming-event-type">
+            <div class="dot" style="background: #E8924A;"></div>
+            <span>Milano</span>
+          </div>
+        </div>
+
+        <div class="upcoming-event">
+          <div class="upcoming-event-date">26 apr</div>
+          <div class="upcoming-event-title">Riunione Coordinamento Studi Generali</div>
+          <div class="upcoming-event-type">
+            <div class="dot" style="background: #9B8ED4;"></div>
+            <span>Roma</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    © 2026 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.
+  </footer>
+</body>
+</html>

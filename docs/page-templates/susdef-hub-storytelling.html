@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storytelling - Susdef Fondazione</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: #1a1a1a;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #013E39;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a:first-child {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    header .logo-box {
+      width: 32px;
+      height: 32px;
+      background: #D8EC28;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    header .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header .logo-text .brand-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    header .logo-text .brand-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    nav a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    header .cta-button {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #D8EC28;
+      color: #013E39;
+      padding: 8px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    header .cta-button:hover {
+      opacity: 0.9;
+    }
+
+    .breadcrumb {
+      background: #fafafa;
+      padding: 16px 48px;
+      border-bottom: 1px solid #e3e4e7;
+    }
+
+    .breadcrumb a,
+    .breadcrumb span {
+      font-size: 12px;
+      color: #6e7176;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: #013E39;
+    }
+
+    .breadcrumb span {
+      margin: 0 8px;
+    }
+
+    .hero {
+      width: 100%;
+      height: 400px;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7c59f 25%, #efefd0 50%, #004e89 75%, #1a936f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      max-width: 80%;
+    }
+
+    .intro-section {
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 48px;
+      text-align: center;
+    }
+
+    .intro-section p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #6e7176;
+      margin-bottom: 20px;
+    }
+
+    .intro-section p:first-of-type {
+      font-size: 18px;
+      color: #1a1a1a;
+      font-weight: 500;
+    }
+
+    .content-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 48px;
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .content-section:nth-child(odd) {
+      grid-template-columns: 200px 1fr;
+    }
+
+    .content-section:nth-child(odd) .section-side {
+      order: -1;
+    }
+
+    .section-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      margin-bottom: 2px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #013E39;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-main h3 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .section-main p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6e7176;
+      margin-bottom: 16px;
+    }
+
+    .section-main ul {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .section-main li {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #6e7176;
+      margin-bottom: 8px;
+    }
+
+    .section-side {
+      text-align: right;
+    }
+
+    .section-side h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #013E39;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .section-side p {
+      font-size: 12px;
+      color: #6e7176;
+      line-height: 1.5;
+    }
+
+    .activity-section {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 48px;
+    }
+
+    .activity-section h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 32px;
+      color: #1a1a1a;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .activity-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      background: #fafafa;
+      border-radius: 8px;
+      border: 1px solid #e3e4e7;
+    }
+
+    .activity-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-bottom: 12px;
+    }
+
+    .activity-item h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .numbers-section {
+      background: #013E39;
+      color: #fff;
+      padding: 60px 48px;
+      margin: 60px 0;
+    }
+
+    .numbers-section h2 {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .numbers-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 700;
+      color: #D8EC28;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.4;
+    }
+
+    .cta-section {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 48px;
+      text-align: center;
+    }
+
+    .cta-section h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #013E39;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .cta-button:hover {
+      background: #0a2522;
+    }
+
+    .social-icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    footer {
+      background: #013E39;
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0;">
+      <div class="logo-box">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="5" fill="#013E39"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="brand-name">Susdef</div>
+        <div class="brand-sub">Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#" class="active">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <a href="#" class="cta-button">Cerca</a>
+  </header>
+
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">Hub</a>
+    <span>/</span>
+    <span>Storytelling</span>
+  </div>
+
+  <div class="hero">
+    <h1>Storytelling Fondazione</h1>
+  </div>
+
+  <div class="intro-section">
+    <p>La nostra visione per uno sviluppo sostenibile raccontata attraverso dati, ricerca e testimonianze di chi lavora quotidianamente per il cambiamento.</p>
+    <p>Scopri come la Fondazione per lo Sviluppo Sostenibile traduce analisi strategiche in azioni concrete, accompagnando l'Italia verso una transizione ecologica consapevole e inclusiva.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="section-main">
+      <div class="section-label">
+        <div class="section-dot" style="background: #4A8FD4;"></div>
+        ENERGIA E CLIMA
+      </div>
+      <h3>La transizione energetica come opportunità</h3>
+      <p>La nostra ricerca mostra come la decarbonizzazione non rappresenta solo un vincolo ambientale, ma un'opportunità di innovazione industriale e creazione di posti di lavoro. L'Italia può giocare un ruolo strategico nella transizione energetica europea.</p>
+      <ul>
+        <li>Aumento della capacità rinnovabile del 3-4% annuo</li>
+        <li>Riduzione della dipendenza dal gas russo</li>
+        <li>Investimenti in infrastrutture di rete</li>
+      </ul>
+    </div>
+    <div class="section-side">
+      <h4>Trend 2025-2026</h4>
+      <p>Accelerazione degli investimenti pubblici e privati. Crescita del settore delle rinnovabili con focus su offshore eolico e solare agrivoltaico.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="section-main">
+      <div class="section-label">
+        <div class="section-dot" style="background: #52B5A0;"></div>
+        ECONOMIA CIRCOLARE
+      </div>
+      <h3>Dai rifiuti a risorsa: il modello circolare</h3>
+      <p>L'economia circolare non è più una scelta, ma una necessità. Le aziende che adottano modelli circolari riducono i costi operativi, migliorano la reputazione e attirano investimenti. I dati mostrano un incremento del 12% nelle aziende che implementano strategie di circolarità.</p>
+      <ul>
+        <li>Riduzione dei rifiuti del 30% nei distretti industriali</li>
+        <li>Recovery di materie prime da rifiuti</li>
+        <li>Partnership tra produttori e riciclatori</li>
+      </ul>
+    </div>
+    <div class="section-side">
+      <h4>Case Study</h4>
+      <p>Distretto tessile toscano: passaggio da lineare a circolare. Riduzione dei costi del 18%, aumento della produttività.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <div class="section-main">
+      <div class="section-label">
+        <div class="section-dot" style="background: #7BC67A;"></div>
+        GREEN CITY
+      </div>
+      <h3>Città sostenibili: infrastrutture verdi e qualità della vita</h3>
+      <p>Le città rappresentano il 75% delle emissioni globali, ma sono anche il luogo dove si concentra il 60% della popolazione mondiale. Trasformare gli spazi urbani in ecosistemi verdi migliora la salute, riduce l'inquinamento e crea comunità più resilienti.</p>
+      <ul>
+        <li>Aumento del verde urbano: +8,5% anno su anno</li>
+        <li>Mobilità attiva (biciclette e monopattini)</li>
+        <li>Riqualificazione di aree degradate</li>
+      </ul>
+    </div>
+    <div class="section-side">
+      <h4>Impatto Sociale</h4>
+      <p>Maggior livello di benessere psico-fisico. Riduzione del costo sanitario nei quartieri con più aree verdi.</p>
+    </div>
+  </div>
+
+  <div class="activity-section">
+    <h2>Attività trasversali a tutti i settori</h2>
+    <div class="activity-grid">
+      <div class="activity-item">
+        <div class="activity-dot" style="background: #4A8FD4;"></div>
+        <h4>Ricerca e Analisi</h4>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot" style="background: #52B5A0;"></div>
+        <h4>Formazione e Capacity Building</h4>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot" style="background: #7BC67A;"></div>
+        <h4>Advocacy e Policy</h4>
+      </div>
+      <div class="activity-item">
+        <div class="activity-dot" style="background: #C8D84A;"></div>
+        <h4>Networking e Partnership</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="numbers-section">
+    <h2>Numeri della Fondazione</h2>
+    <div class="numbers-grid">
+      <div class="stat-card">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Ricerche pubblicate annualmente</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">250+</div>
+        <div class="stat-label">Enti partners nel network</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5.000+</div>
+        <div class="stat-label">Persone coinvolte in iniziative annuali</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Aree tematiche di focus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Condividi questa visione</h2>
+    <div class="cta-buttons">
+      <a href="#" class="cta-button">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8.29 20v-7.3H5.5v-3h2.79V7.71c0-2.76 1.69-4.27 4.15-4.27 1.18 0 2.19.09 2.49.13v2.89h-1.71c-1.34 0-1.6.64-1.6 1.57V9.7h3.21l-.42 3h-2.79V20z"/>
+        </svg>
+        Facebook
+      </a>
+      <a href="#" class="cta-button">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 9-2 9-2"/>
+        </svg>
+        Twitter
+      </a>
+      <a href="#" class="cta-button">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z" fill="#013E39"/>
+          <circle cx="17.5" cy="6.5" r="1.5" fill="#013E39"/>
+        </svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.
+  </footer>
+</body>
+</html>

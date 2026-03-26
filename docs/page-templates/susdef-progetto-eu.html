@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susdef - Lifestyle for People, Planet and Prosperity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #013E39;
+      --accent: #D8EC28;
+      --text: #1a1a1a;
+      --muted: #6e7176;
+      --border: #e3e4e7;
+      --hover: #f4f4f5;
+      --surface: #fafafa;
+      --font: 'IBM Plex Sans';
+      --serif: 'IBM Plex Serif';
+      --mono: 'IBM Plex Mono';
+      --energia: #4A8FD4;
+    }
+
+    body {
+      font-family: var(--font), sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brand);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text div:first-child {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-text div:last-child {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:last-of-type {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .search-btn {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--brand);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .search-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      padding: 16px 48px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text);
+    }
+
+    .breadcrumb span {
+      color: var(--border);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--brand);
+      color: #fff;
+      padding: 64px 48px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Main Content */
+    .container {
+      display: flex;
+      gap: 40px;
+      padding: 64px 48px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .main-content {
+      flex: 1;
+      max-width: 800px;
+    }
+
+    .main-content img-placeholder {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, var(--energia) 0%, #1a5276 100%);
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    .intro-text {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 40px;
+      margin-bottom: 16px;
+    }
+
+    .body-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 32px;
+    }
+
+    .document-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .document-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .document-link:hover {
+      background: var(--hover);
+      border-color: var(--brand);
+    }
+
+    .doc-arrow {
+      margin-left: auto;
+      font-size: 18px;
+    }
+
+    .article-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .article-text p {
+      margin-bottom: 24px;
+    }
+
+    .downloads-section {
+      background: var(--surface);
+      padding: 32px;
+      border-radius: 8px;
+      margin-top: 48px;
+    }
+
+    .downloads-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .file-item:last-child {
+      border-bottom: none;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-icon {
+      width: 36px;
+      height: 36px;
+      background: #FFE5E5;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #C00;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .file-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .file-type {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .download-btn {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .download-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+    }
+
+    .info-box {
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .info-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .info-item {
+      margin-bottom: 16px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .website-link {
+      display: block;
+      padding: 12px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: all 0.2s;
+    }
+
+    .website-link:hover {
+      opacity: 0.9;
+    }
+
+    .related-projects {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-link {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .project-link:hover {
+      background: var(--hover);
+      border-color: var(--brand);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand);
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo-container">
+      <div class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" fill="#013E39"/></svg>
+      </div>
+      <div class="logo-text">
+        <div>Susdef</div>
+        <div>Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <button class="search-btn">Cerca</button>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">La Fondazione</a>
+    <span>/</span>
+    <a href="#">Progetti Europei</a>
+    <span>/</span>
+    <span>Lifestyle for People, Planet and Prosperity</span>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">PROGETTO EUROPEO</div>
+    <h1>Lifestyle for People, Planet and Prosperity</h1>
+    <div class="hero-meta">
+      <div>
+        <strong>2021</strong>
+        <span> - </span>
+        <strong>2024</strong>
+      </div>
+      <div>Partner: <strong>EU Horizon</strong></div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+    <main class="main-content">
+      <!-- Hero Image -->
+      <img-placeholder></img-placeholder>
+
+      <!-- Intro Text -->
+      <div class="intro-text">
+        A causa del basso livello di stress in cui si trovano in questo momento gli europei, è necessario rivedere la nostra comprensione di cosa significhi una buona vita sostenibile. Il progetto Lifestyle for People, Planet and Prosperity analizza le interconnessioni tra benessere, sostenibilità e trasformazione del modello di vita europeo verso pratiche più circolari e rigenerative.
+      </div>
+
+      <!-- Subtitle Section -->
+      <h3 class="section-subtitle">Obiettivi del progetto</h3>
+      <p class="body-text">
+        Il progetto mira a sviluppare nuovi indicatori di benessere sostenibile, identificare le migliori pratiche di transizione verso stili di vita consapevoli e creare una roadmap condivisa tra stakeholder europei. Particolare attenzione è dedicata ai giovani adulti e alle loro aspirazioni verso un futuro più equo e consapevole.
+      </p>
+
+      <!-- Document Links -->
+      <div class="document-links">
+        <a href="#" class="document-link">
+          <span>Documento progettuale completo v2.1</span>
+          <span class="doc-arrow">→</span>
+        </a>
+        <a href="#" class="document-link">
+          <span>Linee guida per gli stakeholder</span>
+          <span class="doc-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- Article Content -->
+      <h3 class="section-subtitle">Metodologia e fasi di implementazione</h3>
+      <div class="article-text">
+        <p>La ricerca si articola in quattro fasi principali: una analisi preliminare dei comportamenti di consumo sostenibile in sei paesi europei (Italia, Francia, Germania, Spagna, Paesi Bassi e Polonia); una fase di co-design con comunità locali per sviluppare scenari alternativi di stili di vita; un programma pilota di 18 mesi in tre città europee per testare i modelli proposti; una fase finale di disseminazione e creazione di policy brief per le istituzioni europee.</p>
+
+        <p>Ogni fase include momenti di dialogo strutturato con un ampio range di stakeholder: dalle amministrazioni locali alle imprese sostenibili, dalle università ai movimenti di cittadini consapevoli. Questo approccio partecipativo garantisce che i risultati siano radicati nella realtà delle comunità europee e rispondano alle loro specifiche esigenze e aspirazioni.</p>
+
+        <p>Il progetto produce una serie di deliverable innovativi: un framework teorico sulla sostenibilità percepita, una banca dati di case study, una piattaforma digitale per la condivisione di buone pratiche, e una serie di webinar e training per educatori e responsabili di politiche pubbliche. I risultati contribuiranno direttamente agli obiettivi del Green Deal europeo e alla transizione verso un'economia circolare e rigenerativa.</p>
+      </div>
+
+      <!-- Downloads Section -->
+      <section class="downloads-section">
+        <h3>Download files</h3>
+
+        <div class="file-item">
+          <div class="file-info">
+            <div class="file-icon">PDF</div>
+            <div class="file-meta">
+              <div class="file-name">Lifestyle_ProjectReport_2024.pdf</div>
+              <div class="file-type">2.4 MB • PDF</div>
+            </div>
+          </div>
+          <button class="download-btn">Download</button>
+        </div>
+
+        <div class="file-item">
+          <div class="file-info">
+            <div class="file-icon">PDF</div>
+            <div class="file-meta">
+              <div class="file-name">Stakeholder_Guidelines_IT.pdf</div>
+              <div class="file-type">1.8 MB • PDF</div>
+            </div>
+          </div>
+          <button class="download-btn">Download</button>
+        </div>
+
+        <div class="file-item">
+          <div class="file-info">
+            <div class="file-icon">PDF</div>
+            <div class="file-meta">
+              <div class="file-name">Data_Findings_Summary.pdf</div>
+              <div class="file-type">3.1 MB • PDF</div>
+            </div>
+          </div>
+          <button class="download-btn">Download</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="info-box">
+        <h4>Informazioni progetto</h4>
+
+        <div class="info-item">
+          <div class="info-label">Periodo</div>
+          <div class="info-value">2021 - 2024</div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-label">Budget EU</div>
+          <div class="info-value">€2.850.000</div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-label">Partner coordinatore</div>
+          <div class="info-value">Fondazione per lo Sviluppo Sostenibile</div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-label">Partner totali</div>
+          <div class="info-value">12 organizzazioni</div>
+        </div>
+
+        <a href="#" class="website-link">Visita il sito ufficiale</a>
+      </div>
+
+      <div class="info-box">
+        <h4>Altri progetti europei</h4>
+        <div class="related-projects">
+          <a href="#" class="project-link">Circular Economy Transition 2025</a>
+          <a href="#" class="project-link">European Green Cities Initiative</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.</p>
+  </footer>
+</body>
+</html>

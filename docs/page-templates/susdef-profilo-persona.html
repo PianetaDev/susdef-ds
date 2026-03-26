@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Susdef - Edo Ronchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand: #013E39;
+      --accent: #D8EC28;
+      --text: #1a1a1a;
+      --muted: #6e7176;
+      --border: #e3e4e7;
+      --hover: #f4f4f5;
+      --surface: #fafafa;
+      --font: 'IBM Plex Sans';
+      --serif: 'IBM Plex Serif';
+      --mono: 'IBM Plex Mono';
+      --energia: #4A8FD4;
+      --circolare: #52B5A0;
+    }
+
+    body {
+      font-family: var(--font), sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--brand);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+    }
+
+    header a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text div:first-child {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .logo-text div:last-child {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    nav a:last-of-type {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .search-btn {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: var(--brand);
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .search-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      padding: 16px 48px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text);
+    }
+
+    .breadcrumb span {
+      color: var(--border);
+    }
+
+    /* Hero Profile Section */
+    .profile-hero {
+      background: #fff;
+      padding: 64px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+    }
+
+    .profile-bio {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .profile-name {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .profile-role {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--brand);
+      margin-bottom: 32px;
+    }
+
+    .profile-text {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .profile-text p {
+      margin-bottom: 16px;
+    }
+
+    .profile-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--energia) 100%);
+      margin: 0 auto 24px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .contact-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      margin-bottom: 12px;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-value:hover {
+      color: var(--brand);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .social-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--brand);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .social-icon:hover {
+      opacity: 0.8;
+    }
+
+    .network-box {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .network-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .network-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .network-tag {
+      display: inline-block;
+      width: fit-content;
+      background: var(--energia);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .network-tag.circolare {
+      background: var(--circolare);
+    }
+
+    /* Main Sections */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    /* Articles Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .article-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .article-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--energia);
+    }
+
+    .article-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .article-excerpt {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .view-all-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+      margin-top: 16px;
+    }
+
+    .view-all-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+
+    .project-card {
+      display: flex;
+      gap: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--brand);
+      background: var(--hover);
+    }
+
+    .project-logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--energia) 0%, var(--circolare) 100%);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .project-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .project-years {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Events Section */
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-item {
+      display: flex;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      white-space: nowrap;
+      width: 80px;
+    }
+
+    .event-content h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .event-location {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--brand);
+      color: #fff;
+      padding: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="#" class="logo-container">
+      <div class="logo-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" fill="#013E39"/></svg>
+      </div>
+      <div class="logo-text">
+        <div>Susdef</div>
+        <div>Fondazione</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Hub</a>
+      <a href="#">Documenti</a>
+      <a href="#">Aree tematiche</a>
+      <a href="#">La Fondazione</a>
+    </nav>
+    <button class="search-btn">Cerca</button>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <a href="#">Home</a>
+    <span>/</span>
+    <a href="#">La Fondazione</a>
+    <span>/</span>
+    <a href="#">Governance</a>
+    <span>/</span>
+    <a href="#">Team</a>
+    <span>/</span>
+    <span>Edo Ronchi</span>
+  </nav>
+
+  <!-- Profile Hero -->
+  <section class="profile-hero">
+    <div class="profile-container">
+      <div class="profile-bio">
+        <div class="profile-tag">GOVERNANCE / TEAM</div>
+        <h1 class="profile-name">Edo Ronchi</h1>
+        <p class="profile-role">Presidente della Fondazione</p>
+
+        <div class="profile-text">
+          <p>Edo Ronchi è Presidente della Fondazione per lo Sviluppo Sostenibile dal 2002. Politico italiano con una lunga carriera dedicata all'ambiente e alla sostenibilità, è stato Ministro dell'Ambiente della Repubblica Italiana (1996-2000) e ha ricoperto numerosi incarichi internazionali di rilievo nella governance ambientale.</p>
+
+          <p>Con una formazione in Diritto Ambientale, ha dedicato più di tre decenni al tema della transizione ecologica, dello sviluppo sostenibile e della compatibilità tra crescita economica e protezione ambientale. La sua visione ha plasmato l'agenda della Fondazione, trasformandola in uno dei principali think tank italiani per la sostenibilità.</p>
+
+          <p>Autore di numerosi libri e articoli su politiche ambientali, Edo Ronchi continua a essere una figura di riferimento nel dibattito nazionale e internazionale sulla transizione verso un modello di economia circolare e rigenerativa. Membro di vari board internazionali, promuove attivamente il dialogo tra imprese, istituzioni e società civile.</p>
+        </div>
+      </div>
+
+      <div class="profile-sidebar">
+        <div class="profile-photo"></div>
+
+        <div class="contact-box">
+          <h4>Contatti</h4>
+          <div class="contact-item">
+            <div class="contact-label">Email</div>
+            <a href="mailto:edo.ronchi@susdef.it" class="contact-value">edo.ronchi@susdef.it</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Telefono</div>
+            <div class="contact-value">+39 06 5433 0460</div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-label">Sito</div>
+            <a href="#" class="contact-value">www.susdef.it</a>
+          </div>
+          <div class="social-links">
+            <a href="#" class="social-icon">in</a>
+            <a href="#" class="social-icon">tw</a>
+            <a href="#" class="social-icon">w</a>
+          </div>
+        </div>
+
+        <div class="network-box">
+          <h4>Reti / Network</h4>
+          <div class="network-tags">
+            <span class="network-tag">Energia & Clima</span>
+            <span class="network-tag circolare">Economia Circolare</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Articoli Section -->
+    <h2 class="section-title">Articoli di Edo Ronchi</h2>
+    <div class="articles-grid">
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #4A8FD4;"></div>
+          <span>18 marzo 2024</span>
+        </div>
+        <h3 class="article-title">La transizione energetica europea: sfide e opportunità per l'Italia</h3>
+        <p class="article-excerpt">Un'analisi approfondita dei target climatici europei e delle implicazioni per il sistema energetico italiano nei prossimi anni.</p>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #52B5A0;"></div>
+          <span>12 marzo 2024</span>
+        </div>
+        <h3 class="article-title">Economia circolare: dal modello teorico alla pratica aziendale</h3>
+        <p class="article-excerpt">Come le imprese italiane possono trasformare i loro processi produttivi verso un modello di economia circolare concreta e profittevole.</p>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #E8924A;"></div>
+          <span>5 marzo 2024</span>
+        </div>
+        <h3 class="article-title">Mobilità sostenibile nelle città italiane: verso il 2030</h3>
+        <p class="article-excerpt">Strategie e investimenti necessari per rendere le città italiane più sostenibili dal punto di vista della mobilità urbana e interurbana.</p>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #7BC67A;"></div>
+          <span>28 febbraio 2024</span>
+        </div>
+        <h3 class="article-title">Green City: le città come laboratori di sostenibilità</h3>
+        <p class="article-excerpt">Un'esplorazione dei progetti green city più innovativi a livello europeo e come possono ispirare le iniziative italiane.</p>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #C8D84A;"></div>
+          <span>22 febbraio 2024</span>
+        </div>
+        <h3 class="article-title">Agroecologia e food security: il ruolo dell'Italia</h3>
+        <p class="article-excerpt">Come il settore agricolo italiano può diventare un protagonista della transizione agroecologica europeo.</p>
+      </article>
+
+      <article class="article-card">
+        <div class="article-meta">
+          <div class="article-dot" style="background: #E85A8A;"></div>
+          <span>15 febbraio 2024</span>
+        </div>
+        <h3 class="article-title">Ecoinnovazione: tecnologie e business model per la sostenibilità</h3>
+        <p class="article-excerpt">Una rassegna delle innovazioni tecnologiche più promettenti nel panorama della sostenibilità ambientale e circolare.</p>
+      </article>
+    </div>
+    <a href="#" class="view-all-btn">Vedi tutti gli articoli</a>
+
+    <!-- Progetti Section -->
+    <h2 class="section-title" style="margin-top: 64px;">Progetti</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-logo"></div>
+        <div class="project-info">
+          <h3>European Green Deal Coordination</h3>
+          <div class="project-meta">Coordinamento transizione europea</div>
+          <div class="project-years">2023 - Oggi</div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-logo"></div>
+        <div class="project-info">
+          <h3>Circular Economy Leadership Network</h3>
+          <div class="project-meta">Rete leader economia circolare</div>
+          <div class="project-years">2021 - 2024</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eventi Section -->
+    <h2 class="section-title" style="margin-top: 64px;">Eventi e iniziative recenti</h2>
+    <div class="events-list">
+      <div class="event-item">
+        <div class="event-date">25 Mar 2024</div>
+        <div class="event-content">
+          <h3>Conferenza nazionale sulla sostenibilità</h3>
+          <div class="event-location">Roma, Palazzo dei Congressi</div>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">18 Mar 2024</div>
+        <div class="event-content">
+          <h3>Tavola rotonda: Il ruolo delle imprese nella transizione</h3>
+          <div class="event-location">Milano, Fondazione Cariplo</div>
+        </div>
+      </div>
+
+      <div class="event-item">
+        <div class="event-date">12 Mar 2024</div>
+        <div class="event-content">
+          <h3>Webinar europeo su Green Deal e finanza sostenibile</h3>
+          <div class="event-location">Online</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Fondazione per lo Sviluppo Sostenibile. Tutti i diritti riservati.</p>
+  </footer>
+</body>
+</html>

@@ -40,6 +40,68 @@ Numeri (4 kpi), Prossimi eventi, Footer completo.
 
 /* ─── HUB ─── */
 
+export const HubFeed = {
+  name: '📰 Hub · Feed',
+  render: () => templateStory({ src: 'page-templates/susdef-hub-feed.html', label: 'Susdef Hub · Feed', state: 'Feed' }),
+  parameters: {
+    docs: { description: { story: `
+**Pagina principale Hub — feed notizie e contenuti.**
+
+Hero brand con barra di ricerca integrata, tab: Tutto / Articoli / Storytelling / Eventi.
+Sezione "In evidenza": 1 featured card grande + 2 card piccole.
+"Alla ribalta": griglia 3 colonne con area dots colorati.
+"Storytelling": 2 card orizzontali magazine-style.
+"Prossimi eventi": lista 3 eventi con data, titolo, luogo, tipo badge.
+    `.trim() } },
+  },
+};
+
+export const HubStorytelling = {
+  name: '📖 Hub · Storytelling',
+  render: () => templateStory({ src: 'page-templates/susdef-hub-storytelling.html', label: 'Susdef Hub · Storytelling', state: 'Storytelling' }),
+  parameters: {
+    docs: { description: { story: `
+**Template storytelling — articolo lungo magazine-style.**
+
+Hero fullwidth con gradiente colorato e titolo sovrapposto.
+Intro centrata, poi 3 sezioni alternate L/R con dot accento.
+"Attività trasversali": lista per area tematica.
+"Numeri della Fondazione": griglia stat cards su fondo brand.
+CTA sharing finale.
+    `.trim() } },
+  },
+};
+
+export const HubCalendario = {
+  name: '🗓 Hub · Calendario',
+  render: () => templateStory({ src: 'page-templates/susdef-hub-calendario.html', label: 'Susdef Hub · Calendario', state: 'Calendario' }),
+  parameters: {
+    docs: { description: { story: `
+**Calendario appuntamenti Hub — vista mensile + lista.**
+
+Tab pills: Lista / Calendario.
+Vista mensile: griglia 7 colonne con eventi colorati per area tematica.
+Sidebar sticky: lista prossimi eventi.
+Lista eventi del mese con date grandi e info dettagliate.
+    `.trim() } },
+  },
+};
+
+export const HubSeguiti = {
+  name: '❤️ Hub · I tuoi seguiti',
+  render: () => templateStory({ src: 'page-templates/susdef-hub-seguiti.html', label: 'Susdef Hub · Seguiti', state: 'Seguiti' }),
+  parameters: {
+    docs: { description: { story: `
+**Contenuti seguiti dall'utente — pagina personale.**
+
+Sub-header con avatar utente e saluto personalizzato.
+Tabs: Seguiti / Salvati / Iscrizioni eventi.
+Filter chips per tipo contenuto.
+Griglia 3 colonne di card seguite con bottone "Smetti di seguire".
+    `.trim() } },
+  },
+};
+
 export const HubArticolo = {
   name: '📝 Hub · Articolo',
   render: () => templateStory({ src: 'page-templates/susdef-hub-articolo.html', label: 'Susdef Hub · Articolo', state: 'Articolo' }),
@@ -129,6 +191,37 @@ Tab Documenti: griglia 6 card.
 
 /* ─── LA FONDAZIONE ─── */
 
+export const SociLista = {
+  name: '🏢 Fondazione · Lista Soci',
+  render: () => templateStory({ src: 'page-templates/susdef-soci-lista.html', label: 'Susdef · Lista Soci', state: 'Soci' }),
+  parameters: {
+    docs: { description: { story: `
+**Lista completa soci — 202 organizzazioni.**
+
+Hero con search bar e tab: Tutti / Imprese / Enti pubblici / Associazioni.
+Filtri dropdown Settore e Regione.
+Griglia 6 colonne con loghi placeholder e nomi aziende realistiche (ENI, ENEL, Legambiente, ISPRA…).
+CTA "Diventa socio" in fondo.
+    `.trim() } },
+  },
+};
+
+export const ProfiloPersona = {
+  name: '👤 Fondazione · Profilo Persona',
+  render: () => templateStory({ src: 'page-templates/susdef-profilo-persona.html', label: 'Susdef · Profilo Persona', state: 'Profilo' }),
+  parameters: {
+    docs: { description: { story: `
+**Profilo membro/esperto — Edo Ronchi, Presidente.**
+
+Layout 2 colonne: bio sinistra + foto + contatti destra.
+Network tags colorati, social icons.
+Articoli dell'autore (griglia 3 col, 6 items).
+Card progetti collegati (2 card orizzontali).
+Lista eventi/iniziative recenti.
+    `.trim() } },
+  },
+};
+
 export const Fondazione = {
   name: '🏛 La Fondazione',
   render: () => templateStory({ src: 'page-templates/susdef-fondazione.html', label: 'Susdef · La Fondazione', state: 'About' }),
@@ -147,6 +240,20 @@ Soci: griglia 6x2 loghi (214 organizzazioni, +202 nascosti).
 };
 
 /* ─── PROGETTO ─── */
+
+export const ProgettoEU = {
+  name: '🇪🇺 Progetto · Europeo',
+  render: () => templateStory({ src: 'page-templates/susdef-progetto-eu.html', label: 'Susdef · Progetto Europeo', state: 'ProgettoEU' }),
+  parameters: {
+    docs: { description: { story: `
+**Dettaglio progetto europeo — Lifestyle for People, Planet and Prosperity.**
+
+Layout più semplice del progetto nazionale: hero brand con badge "PROGETTO EUROPEO".
+Body: immagine, testi, download files (3 PDF scaricabili).
+Sidebar: periodo, budget EU, partner, coordinatore + link sito ufficiale.
+    `.trim() } },
+  },
+};
 
 export const ProgettoDetail = {
   name: '◆ Progetto · Dettaglio',
@@ -178,6 +285,24 @@ Filtri: Tipo (Articoli/Documenti/Progetti/Eventi con count), Area (8 con dot), A
 Risultati misti (10): ogni card mostra tipo-badge colorato per area, title, snippet con
 termine evidenziato in giallo, meta (data/autore), area dots.
 Paginazione.
+    `.trim() } },
+  },
+};
+
+/* ─── CONTENUTI SALVATI ─── */
+
+export const ContenutiSalvati = {
+  name: '🔖 Contenuti Salvati',
+  render: () => templateStory({ src: 'page-templates/susdef-contenuti-salvati.html', label: 'Susdef · Contenuti Salvati', state: 'Salvati' }),
+  parameters: {
+    docs: { description: { story: `
+**Pagina personale — contenuti bookmarkati dall'utente.**
+
+Sub-header con counter "14 elementi".
+Tabs: Salvati (14) / Seguiti (8) / Iscrizioni (3).
+Filter chips per tipo.
+Lista verticale 8 items (articoli, documenti, progetti, aree): checkbox, icona, badge, titolo, area tag, data, "Rimuovi".
+Sidebar: Raccolte + Suggeriti per te.
     `.trim() } },
   },
 };
